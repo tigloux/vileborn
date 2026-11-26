@@ -159,5 +159,7 @@
     "diagonals": 0
   },
   "primaryTokenAttribute": "blessures",
-  "secondaryTokenAttribute": "heritage"
+  "secondaryTokenAttribute": "heritage",
+  "manifest": "https://github.com/tigloux/vileborn/releases/latest/download/system.json",
+  "download": "https://github.com/tigloux/vileborn/releases/latest/download/vileborn.zip"
 }
