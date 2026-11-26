@@ -1,0 +1,59 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="ressources">
+  <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px;">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <span class="vb-section-title" style="margin: 0; flex: 1;">{{localize "TYPES.Item.ressource"}}</span>
+        {{#if editable}}
+          <button type="button" data-action="createItem" data-type="ressource" title="Ajouter">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        {{/if}}
+      </div>
+
+      {{#each itemsByType.ressources as |item|}}
+        <div data-item-id="{{item.id}}" style="background: rgba(245, 246, 248, 0.9); border: var(--vb-border-thin); border-radius: 5px; padding: 8px 10px; margin-bottom: 8px; box-shadow: var(--vb-shadow-card); {{#if item.system.consommee}}opacity: 0.55;{{/if}}">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="vb-pip {{#if item.system.consommee}}checked{{/if}}"
+                    data-action="toggleItemCoche"
+                    data-field="consommee"
+                    title="{{localize 'VILEBORN.Items.Ressource.Consommee'}}"></span>
+              <strong style="font-family: var(--vb-font-display); font-size: 0.92rem; {{#if item.system.consommee}}text-decoration: line-through;{{/if}}">
+                {{item.name}}
+              </strong>
+              <span style="font-family: var(--vb-font-ui); font-size: 0.68rem; font-weight: 700; padding: 1px 6px; border-radius: 3px; background: var(--vb-bg-parchment-alt); border: var(--vb-border-thin);">
+                ×{{item.system.quantite}}
+              </span>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <a data-action="chatItem" title="Envoyer dans le chat"><i class="fa-solid fa-comment"></i></a>
+              <a data-action="editItem" title="Éditer"><i class="fa-solid fa-edit"></i></a>
+              {{#if ../editable}}
+                <a data-action="deleteItem" title="Supprimer"><i class="fa-solid fa-trash"></i></a>
+              {{/if}}
+            </div>
+          </div>
+          <div style="font-size: 0.9rem;">{{{item.system.description}}}</div>
+        </div>
+      {{/each}}
+    </div>
+
+    <div>
+      <div class="vb-section-title">{{localize "VILEBORN.Tabs.Ressources"}}</div>
+      <div style="background: rgba(245, 246, 248, 0.9); border: var(--vb-border-thin); border-radius: 5px; padding: 8px; min-height: 280px;">
+        {{#if editable}}
+          <prose-mirror
+            name="system.ressources"
+            value="{{system.ressources}}"
+            toggled="true"
+            style="display: flex; flex-direction: column; flex: 1; min-height: 250px;"
+          >
+            {{{enrichedRessources}}}
+          </prose-mirror>
+        {{else}}
+        {{{enrichedRessources}}}
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</section>

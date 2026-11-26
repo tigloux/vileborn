@@ -1,0 +1,26 @@
+<header class="vb-sheet-header">
+  <div class="vb-origin-badge" title="{{localize 'VILEBORN.Paria.Origine'}}">
+    {{#if itemsByType.origine}}
+      <span data-action="editItem" data-item-id="{{itemsByType.origine.id}}" style="cursor: pointer;">
+        <i class="fa-solid fa-compass"></i> {{itemsByType.origine.name}}
+      </span>
+    {{else}}
+      <span class="vb-muted"><i class="fa-solid fa-compass"></i> {{localize "VILEBORN.Paria.Origine"}}</span>
+    {{/if}}
+  </div>
+
+  <div class="vb-identity">
+    <input type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'VILEBORN.Paria.Nom'}}" />
+    <input type="text" name="system.devise" value="{{system.devise}}" placeholder="{{localize 'VILEBORN.Paria.Devise'}}" />
+  </div>
+
+  <div class="vb-origin-badge" title="{{localize 'VILEBORN.Paria.SombreHeritage'}}">
+    {{#if itemsByType.heritage}}
+      <span data-action="editItem" data-item-id="{{itemsByType.heritage.id}}" style="cursor: pointer;">
+        <i class="fa-solid fa-moon"></i> {{itemsByType.heritage.name}}
+      </span>
+    {{else}}
+      <span class="vb-muted"><i class="fa-solid fa-moon"></i> {{localize "VILEBORN.Paria.SombreHeritage"}}</span>
+    {{/if}}
+  </div>
+</header>

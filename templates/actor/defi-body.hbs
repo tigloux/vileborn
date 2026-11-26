@@ -1,0 +1,119 @@
+<section class="tab active" style="display: flex; flex-direction: column; flex: 1 1 auto; overflow-y: auto; padding: 12px 18px 16px; gap: 14px;">
+  <div style="background: rgba(245, 246, 248, 0.9); border: 1.5px solid var(--vb-bg-night); border-radius: 6px; padding: 10px 12px; box-shadow: var(--vb-shadow-card);">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+      <span class="vb-section-title" style="margin: 0;">{{localize "VILEBORN.Defi.Progression"}}</span>
+      <div style="display: inline-flex; align-items: center; gap: 6px; font-family: var(--vb-font-ui); font-size: 0.75rem; font-weight: 700;">
+        <span>{{system.progression.value}} /</span>
+        <input type="number" name="system.progression.max" value="{{system.progression.max}}" min="1" max="20" style="width: 48px; text-align: center; padding: 2px;" />
+      </div>
+    </div>
+
+    <div class="vb-pips-row" style="flex-wrap: wrap; justify-content: center; width: 100%; gap: 10px;">
+      {{#each casesPiste as |caseItem|}}
+        <span class="vb-pip {{#if caseItem.estDeclencheur}}trigger{{/if}} {{#if caseItem.cochee}}checked{{/if}}"
+              style="width: 28px; height: 28px; font-size: 0.8rem;"
+              data-action="togglePisteCase"
+              data-case-number="{{caseItem.numero}}"
+              title="{{#if caseItem.estDeclencheur}}{{caseItem.declencheur.titre}}{{else}}Case {{caseItem.numero}}{{/if}}">
+          {{caseItem.numero}}
+        </span>
+      {{/each}}
+    </div>
+  </div>
+
+  <div>
+    <div class="vb-section-title">{{localize "VILEBORN.Defi.Difficultes"}}</div>
+    <div class="vb-approches-bar" style="margin-bottom: 0;">
+      {{#each approchesModList as |app|}}
+        <div class="vb-approche-btn" style="cursor: default; flex-direction: column; gap: 4px; padding: 6px;">
+          <span class="vb-approche-name" style="font-size: 0.76rem;">{{app.label}}</span>
+          <input type="number"
+                 name="system.modificateursDifficulte.{{app.key}}"
+                 value="{{app.value}}"
+                 style="width: 52px; text-align: center; font-weight: 700; padding: 2px;" />
+        </div>
+      {{/each}}
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+    <div style="background: rgba(245, 246, 248, 0.9); border: 1px solid var(--vb-accent-blood); border-radius: 5px; padding: 8px 10px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <span class="vb-section-title danger" style="margin: 0; flex: 1;">{{localize "VILEBORN.Defi.Declencheurs"}}</span>
+        {{#if editable}}
+          <button type="button" data-action="addTrigger" title="Ajouter un déclencheur">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        {{/if}}
+      </div>
+
+      {{#each system.declencheurs as |trig idx|}}
+        <div style="border: var(--vb-border-thin); border-left: 3px solid var(--vb-accent-blood); border-radius: 4px; padding: 6px 8px; margin-bottom: 8px; background: #FFFFFF;">
+          <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+            <label style="font-family: var(--vb-font-ui); font-size: 0.68rem; font-weight: 700; color: var(--vb-accent-blood);">
+              {{localize "VILEBORN.Defi.CaseNumero"}}
+            </label>
+            <input type="number" name="system.declencheurs.{{idx}}.caseNumero" value="{{trig.caseNumero}}" min="1" max="20" style="width: 46px; padding: 2px 4px; text-align: center;" />
+            <input type="text" name="system.declencheurs.{{idx}}.titre" value="{{trig.titre}}" placeholder="Titre du déclencheur" style="flex: 1; padding: 2px 6px;" />
+            {{#if ../editable}}
+              <a data-action="removeTrigger" data-index="{{idx}}" title="Supprimer"><i class="fa-solid fa-trash"></i></a>
+            {{/if}}
+          </div>
+          <textarea name="system.declencheurs.{{idx}}.effet" rows="2" placeholder="Effet narratif et mécanique..." style="width: 100%; font-family: var(--vb-font-body); font-size: 0.9rem;">{{trig.effet}}</textarea>
+        </div>
+      {{/each}}
+    </div>
+
+    <div style="background: rgba(245, 246, 248, 0.9); border: 1px solid var(--vb-accent-dusk); border-radius: 5px; padding: 8px 10px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <span class="vb-section-title" style="margin: 0; flex: 1; color: var(--vb-accent-dusk);">{{localize "VILEBORN.Defi.TableObscurite"}}</span>
+        {{#if editable}}
+          <button type="button" data-action="addPalierObscurite" title="Ajouter un palier">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        {{/if}}
+      </div>
+
+      {{#each system.paliersObscurite as |palier idx|}}
+        <div style="border: var(--vb-border-thin); border-left: 3px solid var(--vb-accent-dusk); border-radius: 4px; padding: 6px 8px; margin-bottom: 8px; background: #FFFFFF;">
+          <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 4px;">
+            <input type="number" name="system.paliersObscurite.{{idx}}.seuilMin" value="{{palier.seuilMin}}" min="1" max="12" style="width: 42px; padding: 2px; text-align: center;" title="Min" />
+            <span>–</span>
+            <input type="number" name="system.paliersObscurite.{{idx}}.seuilMax" value="{{palier.seuilMax}}" min="1" max="12" style="width: 42px; padding: 2px; text-align: center;" title="Max" />
+            <input type="text" name="system.paliersObscurite.{{idx}}.label" value="{{palier.label}}" placeholder="Ex: 8-10" style="width: 68px; padding: 2px 6px;" />
+            {{#if ../editable}}
+              <a data-action="removePalierObscurite" data-index="{{idx}}" title="Supprimer" style="margin-left: auto;"><i class="fa-solid fa-trash"></i></a>
+            {{/if}}
+          </div>
+          <textarea name="system.paliersObscurite.{{idx}}.effet" rows="2" placeholder="Conséquence du Dé d'Obscurité..." style="width: 100%; font-family: var(--vb-font-body); font-size: 0.9rem;">{{palier.effet}}</textarea>
+        </div>
+      {{/each}}
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+    <div>
+      <div class="vb-section-title">{{localize "VILEBORN.Tabs.Description"}}</div>
+      <div style="background: rgba(245, 246, 248, 0.9); border: var(--vb-border-thin); border-radius: 5px; padding: 8px; min-height: 150px;">
+        {{editor enrichedDescription
+          target="system.description"
+          button=true
+          editable=editable
+          engine="prosemirror"
+        }}
+      </div>
+    </div>
+
+    <div>
+      <div class="vb-section-title">{{localize "VILEBORN.Defi.ReglesSpeciales"}}</div>
+      <div style="background: rgba(245, 246, 248, 0.9); border: var(--vb-border-thin); border-radius: 5px; padding: 8px; min-height: 150px;">
+        {{editor enrichedReglesSpeciales
+          target="system.reglesSpeciales"
+          button=true
+          editable=editable
+          engine="prosemirror"
+        }}
+      </div>
+    </div>
+  </div>
+</section>

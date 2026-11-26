@@ -1,0 +1,125 @@
+<form class="vb-wizard-dialog flexcol" autocomplete="off">
+  {{!-- En-tête narratif de l'Origine --}}
+  <header class="vb-wizard-header">
+    <img class="vb-wizard-icon" src="{{item.img}}" alt="{{item.name}}" />
+    <div class="vb-wizard-intro">
+      <h3>{{item.name}}</h3>
+      {{#if item.system.description}}
+        <div class="vb-wizard-desc">{{{item.system.description}}}</div>
+      {{/if}}
+    </div>
+  </header>
+
+  {{!-- 1. Évolution des 2 Approches (+1 cran : d6 -> d8 -> d10) --}}
+  <fieldset class="vb-wizard-section">
+    <legend>
+      <i class="fa-solid fa-arrow-up-right-dots"></i>
+      {{localize "VILEBORN.Items.Origine.ApprochesBonus"}}
+    </legend>
+    <div class="form-group">
+      <label class="vb-checkbox-label">
+        <input type="checkbox" name="applyApproches" checked />
+        <span>Appliquer automatiquement les évolutions d'Approches (+1 cran)</span>
+      </label>
+    </div>
+    {{#if approches.length}}
+      <ul class="vb-wizard-approches">
+        {{#each approches}}
+          <li class="vb-approche-pill">
+            <input type="hidden" name="approches" value="{{this.key}}" />
+            <strong>{{this.label}}</strong> :
+            <span class="vb-die-badge">d{{this.currentDie}}</span>
+            <i class="fa-solid fa-arrow-right"></i>
+            <span class="vb-die-badge vb-die-up">
+              {{#if (eq this.currentDie 6)}}d8{{else}}d10{{/if}}
+            </span>
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p class="notes">Aucune Approche bonus configurée sur cette Origine.</p>
+    {{/if}}
+  </fieldset>
+
+  {{!-- 2. Sélection d'1 Aptitude de départ parmi les linkedDocs --}}
+  <fieldset class="vb-wizard-section">
+    <legend>
+      <i class="fa-solid fa-sparkles"></i>
+      {{localize "VILEBORN.Wizard.SelectAptitude"}}
+    </legend>
+    {{#if linkedDocs.length}}
+      <div class="vb-wizard-cards">
+        {{#each linkedDocs}}
+          <label class="vb-wizard-card">
+            <div class="vb-wizard-card-top">
+              <input
+                type="radio"
+                name="selectedCapacityUuid"
+                value="{{this.uuid}}"
+                {{#if (eq @index 0)}}checked{{/if}}
+              />
+              <img src="{{this.img}}" alt="{{this.name}}" />
+              <strong>{{this.name}}</strong>
+            </div>
+            {{#if this.system.condition}}
+              <p class="vb-wizard-condition">
+                <em>{{localize "VILEBORN.Items.Aptitude.Condition"}} :</em> {{this.system.condition}}
+              </p>
+            {{/if}}
+            {{#if this.system.description}}
+              <div class="vb-wizard-card-desc">{{{this.system.description}}}</div>
+            {{/if}}
+          </label>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="notes">Aucune Aptitude liée à cette Origine.</p>
+    {{/if}}
+  </fieldset>
+
+  {{!-- 3. Choix des Traits suggérés (Personnalité & Formation) --}}
+  <fieldset class="vb-wizard-section">
+    <legend>
+      <i class="fa-solid fa-feather-pointed"></i>
+      Traits de départ
+    </legend>
+
+    <div class="form-group">
+      <label for="vb-origine-trait-perso">{{localize "VILEBORN.Wizard.SelectTraitsPersonnalite"}}</label>
+      <div class="form-fields">
+        <input
+          id="vb-origine-trait-perso"
+          type="text"
+          name="traitPersonnalite"
+          list="vb-origine-perso-list"
+          value="{{lookup suggestionsPersonnalite 0}}"
+          placeholder="Choisir ou saisir un trait de Personnalité..."
+        />
+        <datalist id="vb-origine-perso-list">
+          {{#each suggestionsPersonnalite}}
+            <option value="{{this}}"></option>
+          {{/each}}
+        </datalist>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="vb-origine-trait-form">{{localize "VILEBORN.Wizard.SelectTraitsFormation"}}</label>
+      <div class="form-fields">
+        <input
+          id="vb-origine-trait-form"
+          type="text"
+          name="traitFormation"
+          list="vb-origine-form-list"
+          value="{{lookup suggestionsFormation 0}}"
+          placeholder="Choisir ou saisir un trait de Formation..."
+        />
+        <datalist id="vb-origine-form-list">
+          {{#each suggestionsFormation}}
+            <option value="{{this}}"></option>
+          {{/each}}
+        </datalist>
+      </div>
+    </div>
+  </fieldset>
+</form>

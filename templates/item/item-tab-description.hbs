@@ -1,0 +1,11 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="description">
+  <div style="background: rgba(245, 246, 248, 0.9); border: var(--vb-border-thin); border-radius: 5px; padding: 8px; min-height: 280px; flex: 1;">
+    {{editor enrichedDescription
+      target="system.description"
+      button=true
+      owner=owner
+      editable=editable
+      engine="prosemirror"
+    }}
+  </div>
+</section>

@@ -1,0 +1,22 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <div>
+      <label style="font-family: var(--vb-font-ui); font-size: 0.72rem; font-weight: 700; color: var(--vb-text-muted);">
+        {{localize "VILEBORN.Items.Aptitude.OrigineParente"}}
+      </label>
+      <input type="text" name="system.origine" value="{{system.origine}}" style="width: 100%;" />
+    </div>
+
+    <div>
+      <label style="font-family: var(--vb-font-ui); font-size: 0.72rem; font-weight: 700; color: var(--vb-text-muted);">
+        {{localize "VILEBORN.Items.Aptitude.Condition"}}
+      </label>
+      <input type="text" name="system.condition" value="{{system.condition}}" style="width: 100%;" />
+    </div>
+
+    <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600;">
+      <input type="checkbox" name="system.coche" {{checked system.coche}} />
+      <span>{{localize "VILEBORN.Items.Aptitude.Coche"}}</span>
+    </label>
+  </div>
+</section>

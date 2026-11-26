@@ -1,0 +1,9 @@
+<nav class="vb-tabs" data-group="primary">
+  {{#each tabs as |tab|}}
+    <div class="vb-tab-wrapper">
+      <a class="{{tab.cssClass}}" data-action="tab" data-group="primary" data-tab="{{tab.id}}">
+        {{localize tab.label}}
+      </a>
+    </div>
+  {{/each}}
+</nav>

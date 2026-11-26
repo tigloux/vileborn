@@ -1,0 +1,81 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <div>
+      <div class="vb-section-title">{{localize "VILEBORN.Items.Origine.ApprochesBonus"}}</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <select name="system.approchesBonus.0">
+          <option value="">—</option>
+          {{selectOptions approchesChoices selected=system.approchesBonus.[0]}}
+        </select>
+        <select name="system.approchesBonus.1">
+          <option value="">—</option>
+          {{selectOptions approchesChoices selected=system.approchesBonus.[1]}}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span class="vb-section-title" style="margin: 0; flex: 1;">{{localize "VILEBORN.Items.Origine.AptitudesDisponibles"}}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 5px; background: rgba(245, 246, 248, 0.9); border: var(--vb-border-thin); border-radius: 5px; padding: 8px;">
+        {{#each linkedAptitudes as |entry|}}
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 6px; background: #FFFFFF; border-radius: 3px; border: 1px solid var(--vb-bg-mist);">
+            <span>
+              {{#if entry.doc}}
+                <strong>{{entry.doc.name}}</strong>
+              {{else}}
+                <code>{{entry.uuid}}</code>
+              {{/if}}
+            </span>
+            {{#if ../editable}}
+              <a data-action="removeLinkedUuid" data-field="system.aptitudesDisponibles" data-uuid="{{entry.uuid}}" title="Retirer">
+                <i class="fa-solid fa-xmark"></i>
+              </a>
+            {{/if}}
+          </div>
+        {{else}}
+          <div style="font-size: 0.85rem; color: var(--vb-text-muted); font-style: italic; text-align: center;">
+            Glissez-déposez jusqu'à 4 Aptitudes ici.
+          </div>
+        {{/each}}
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span class="vb-section-title" style="margin: 0; flex: 1;">{{localize "VILEBORN.Items.Origine.SuggestionsPersonnalite"}}</span>
+          {{#if editable}}
+            <button type="button" data-action="addSuggestion" data-field="system.suggestionsPersonnalite"><i class="fa-solid fa-plus"></i></button>
+          {{/if}}
+        </div>
+        {{#each system.suggestionsPersonnalite as |sug idx|}}
+          <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 4px;">
+            <input type="text" name="system.suggestionsPersonnalite.{{idx}}" value="{{sug}}" style="flex: 1;" />
+            {{#if ../editable}}
+              <a data-action="removeSuggestion" data-field="system.suggestionsPersonnalite" data-index="{{idx}}"><i class="fa-solid fa-trash"></i></a>
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span class="vb-section-title" style="margin: 0; flex: 1;">{{localize "VILEBORN.Items.Origine.SuggestionsFormation"}}</span>
+          {{#if editable}}
+            <button type="button" data-action="addSuggestion" data-field="system.suggestionsFormation"><i class="fa-solid fa-plus"></i></button>
+          {{/if}}
+        </div>
+        {{#each system.suggestionsFormation as |sug idx|}}
+          <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 4px;">
+            <input type="text" name="system.suggestionsFormation.{{idx}}" value="{{sug}}" style="flex: 1;" />
+            {{#if ../editable}}
+              <a data-action="removeSuggestion" data-field="system.suggestionsFormation" data-index="{{idx}}"><i class="fa-solid fa-trash"></i></a>
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>

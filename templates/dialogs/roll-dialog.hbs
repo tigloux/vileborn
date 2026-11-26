@@ -1,0 +1,168 @@
+<form class="vb-roll-dialog flexcol" autocomplete="off">
+  {{#if hasTargetDefi}}
+    <div class="vb-card-alert vb-card-alert--danger" style="margin-bottom: 6px;">
+      <i class="fa-solid fa-crosshairs"></i>
+      <span>
+        <strong>Cible : {{targetName}}</strong> ({{targetProgression}}) —
+        Mod. Difficulté :
+        <strong class="vb-target-mod-value">{{#if (gte targetDifficultyMod 0)}}+{{/if}}{{targetDifficultyMod}}</strong>
+        {{#if isNuisibleTarget}} · <em>Dé d'Obscurité (1d12) actif</em>{{/if}}
+      </span>
+    </div>
+  {{/if}}
+  {{!-- Bandeau d'alertes d'États actifs sur le Paria (Angoisse, Épuisement, Honte, Peur) --}}
+  <div class="vb-roll-alerts">
+    {{#each alerts as |alert|}}
+      <p class="vb-alert vb-alert--{{alert.severity}}" data-alert-type="{{alert.type}}">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>{{alert.label}}</span>
+      </p>
+    {{/each}}
+  </div>
+
+  {{!-- Type de jet : Test (action active) ou Réaction (défensif / passif) --}}
+  <div class="form-group vb-form-group">
+    <label for="vb-roll-type">{{localize "VILEBORN.Rolls.RollType"}}</label>
+    <div class="form-fields">
+      <select id="vb-roll-type" name="rollType">
+        <option value="test" {{#if (eq rollType "test")}}selected{{/if}}>
+          {{localize "VILEBORN.Rolls.Types.Test"}}
+        </option>
+        <option value="reaction" {{#if (eq rollType "reaction")}}selected{{/if}}>
+          {{localize "VILEBORN.Rolls.Types.Reaction"}}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  {{!-- Sélection de l'Approche et de sa taille de dé (d6, d8, d10) --}}
+  <div class="form-group vb-form-group">
+    <label for="vb-roll-approach">{{localize "VILEBORN.Rolls.Approach"}}</label>
+    <div class="form-fields vb-approach-fields">
+      <select id="vb-roll-approach" name="approach">
+        {{#each approaches as |app|}}
+          <option value="{{app.key}}" {{#if app.selected}}selected{{/if}}>
+            {{app.label}} (d{{app.dieSize}})
+          </option>
+        {{/each}}
+      </select>
+
+      <select id="vb-roll-die-size" name="dieSize" aria-label="{{localize "VILEBORN.Rolls.DieSize"}}">
+        <option value="6" {{#if (eq dieSize 6)}}selected{{/if}}>d6</option>
+        <option value="8" {{#if (eq dieSize 8)}}selected{{/if}}>d8</option>
+        <option value="10" {{#if (eq dieSize 10)}}selected{{/if}}>d10</option>
+      </select>
+    </div>
+  </div>
+
+  {{!-- Dés de Traits supplémentaires (uniquement disponibles sur un Test) --}}
+  <fieldset class="vb-fieldset vb-test-only">
+    <legend>{{localize "VILEBORN.Rolls.TraitsSection"}}</legend>
+
+    <div class="form-group">
+      <label class="checkbox">
+        <input
+          type="checkbox"
+          name="usePersonality"
+          {{checked usePersonality}}
+          {{#if (or honteActive (not personalityTraits.length))}}disabled{{/if}}
+        />
+        {{localize "VILEBORN.Rolls.UsePersonality"}}
+      </label>
+      {{#if personalityTraits.length}}
+        <select name="personalityTraitIndex" {{disabled honteActive}}>
+          <option value="">{{localize "VILEBORN.Rolls.SelectTraitPlaceholder"}}</option>
+          {{#each personalityTraits as |trait|}}
+            <option value="{{trait.index}}">{{trait.label}}</option>
+          {{/each}}
+        </select>
+      {{/if}}
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox">
+        <input
+          type="checkbox"
+          name="useTraining"
+          {{checked useTraining}}
+          {{#if (or peurActive (not trainingTraits.length))}}disabled{{/if}}
+        />
+        {{localize "VILEBORN.Rolls.UseTraining"}}
+      </label>
+      {{#if trainingTraits.length}}
+        <select name="trainingTraitIndex" {{disabled peurActive}}>
+          <option value="">{{localize "VILEBORN.Rolls.SelectTraitPlaceholder"}}</option>
+          {{#each trainingTraits as |trait|}}
+            <option value="{{trait.index}}">{{trait.label}}</option>
+          {{/each}}
+        </select>
+      {{/if}}
+    </div>
+  </fieldset>
+
+  {{!-- État du jet : Normal, Avantage ou Désavantage --}}
+  <div class="form-group vb-form-group">
+    <label for="vb-advantage-state">{{localize "VILEBORN.Rolls.AdvantageState"}}</label>
+    <div class="form-fields">
+      <select id="vb-advantage-state" name="advantageState">
+        <option value="normal" {{#if (eq advantageState "normal")}}selected{{/if}}>
+          {{localize "VILEBORN.Rolls.Advantage.Normal"}}
+        </option>
+        <option value="advantage" {{#if (eq advantageState "advantage")}}selected{{/if}}>
+          {{localize "VILEBORN.Rolls.Advantage.Advantage"}}
+        </option>
+        <option value="disadvantage" {{#if (eq advantageState "disadvantage")}}selected{{/if}}>
+          {{localize "VILEBORN.Rolls.Advantage.Disadvantage"}}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  {{!-- Difficulté cible (4 à 7+) --}}
+  <div class="form-group vb-form-group">
+    <label for="vb-difficulty">{{localize "VILEBORN.Rolls.Difficulty"}}</label>
+    <div class="form-fields">
+      <input id="vb-difficulty"
+             type="number"
+             name="difficulty"
+             value="{{difficulty}}"
+             min="1"
+             max="20"
+             step="1" />
+    </div>
+  </div>
+
+  {{!-- Exploration du Sombre Héritage (Oui / Non — coche automatiquement la case suivante) --}}
+  <fieldset class="vb-fieldset vb-obscure-fieldset vb-test-only">
+    <legend>{{localize "VILEBORN.Rolls.ObscuritySection"}}</legend>
+
+    <div class="form-group vb-form-group vb-checkbox-group">
+      <label for="vb-is-obscure" class="checkbox">
+        <input id="vb-is-obscure"
+               type="checkbox"
+               name="isObscure"
+               {{#if isObscure}}checked{{/if}}
+               {{#if heritageMaxed}}disabled{{/if}} />
+        <span>
+          {{#if heritageMaxed}}
+            {{localize "VILEBORN.Rolls.HeritageMaxed"}}
+          {{else}}
+            {{localize "VILEBORN.Rolls.ExploreHeritageOption" next=nextHeritageBox threshold=nextIntensityThreshold}}
+          {{/if}}
+        </span>
+      </label>
+    </div>
+  </fieldset>
+
+  {{!-- Modificateur manuel ponctuel --}}
+  <div class="form-group vb-form-group">
+    <label for="vb-manual-mod">{{localize "VILEBORN.Rolls.ManualModifier"}}</label>
+    <div class="form-fields">
+      <input id="vb-manual-mod"
+             type="number"
+             name="manualMod"
+             value="{{manualMod}}"
+             step="1" />
+    </div>
+  </div>
+</form>

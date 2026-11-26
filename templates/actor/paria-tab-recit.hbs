@@ -1,0 +1,104 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="recit">
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <span class="vb-section-title" style="margin: 0; flex: 1;">{{localize "VILEBORN.Paria.Liens.Label"}}</span>
+        {{#if editable}}
+          <button type="button" data-action="addLien" title="{{localize 'VILEBORN.Paria.Liens.Ajouter'}}">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        {{/if}}
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;">
+        {{#each liensList as |lien|}}
+          <div style="display: flex; align-items: center; gap: 6px; background: rgba(245, 246, 248, 0.88); border: var(--vb-border-thin); border-radius: 4px; padding: 5px 8px;">
+            <span class="vb-pip {{#if lien.coche}}checked{{/if}}"
+                  data-action="toggleCase"
+                  data-path="system.liens.{{lien.index}}.coche"
+                  data-bool="true"
+                  title="Cocher une fois utilisé durant cet Acte"></span>
+
+            <input type="text"
+                   name="system.liens.{{lien.index}}.nom"
+                   value="{{lien.nom}}"
+                   placeholder="Nom du Paria lié..."
+                   style="flex: 1; min-width: 0;" />
+
+            <div class="vb-lien-score-control" style="display: inline-flex; align-items: center; gap: 4px;" title="{{localize 'VILEBORN.Paria.Liens.Intensite'}} (4 à 10)">
+              {{#if ../editable}}
+                <button type="button"
+                        class="vb-lien-step-btn"
+                        data-action="adjustLienIntensite"
+                        data-index="{{lien.index}}"
+                        data-delta="-1"
+                        {{#if (lte lien.intensite 4)}}disabled{{/if}}
+                        title="Diminuer le Lien (-1, min 4)"
+                        style="width: 22px; height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center;">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+              {{/if}}
+
+              <span class="vb-approche-die" style="width: 28px; height: 28px; font-size: 0.82rem;">
+                {{lien.intensite}}
+              </span>
+
+              {{#if ../editable}}
+                <button type="button"
+                        class="vb-lien-step-btn"
+                        data-action="adjustLienIntensite"
+                        data-index="{{lien.index}}"
+                        data-delta="1"
+                        {{#if (gte lien.intensite 10)}}disabled{{/if}}
+                        title="Renforcer le Lien (+1, max 10)"
+                        style="width: 22px; height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center;">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              {{/if}}
+            </div>
+
+            {{#if ../editable}}
+              <a data-action="removeLien" data-index="{{lien.index}}" title="Supprimer">
+                <i class="fa-solid fa-trash"></i>
+              </a>
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+
+      <div class="vb-section-title">Histoire &amp; Signes Particuliers</div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div>
+          <label style="font-family: var(--vb-font-ui); font-size: 0.7rem; font-weight: 700; color: var(--vb-text-muted);">
+            Marque distinctive
+          </label>
+          <input type="text" name="system.marqueDistinctive" value="{{system.marqueDistinctive}}" style="width: 100%;" />
+        </div>
+        <div>
+          <label style="font-family: var(--vb-font-ui); font-size: 0.7rem; font-weight: 700; color: var(--vb-text-muted);">
+            Événement du passé
+          </label>
+          <input type="text" name="system.evenementPasse" value="{{system.evenementPasse}}" style="width: 100%;" />
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column;">
+      <div class="vb-section-title">Notes de Campagne</div>
+      <div class="vb-notes-editor-box" style="display: flex; flex-direction: column; flex: 1; background: rgba(245, 246, 248, 0.9); border: var(--vb-border-thin); border-radius: 5px; padding: 8px; min-height: 320px;">
+        {{#if editable}}
+          <prose-mirror
+            name="system.notes"
+            value="{{system.notes}}"
+            toggled="true"
+            style="display: flex; flex-direction: column; flex: 1; min-height: 290px;"
+          >
+            {{{enrichedNotes}}}
+          </prose-mirror>
+        {{else}}
+          {{{enrichedNotes}}}
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</section>

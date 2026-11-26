@@ -1,0 +1,36 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <div style="display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px;">
+      <div>
+        <label style="font-family: var(--vb-font-ui); font-size: 0.72rem; font-weight: 700; color: var(--vb-text-muted);">
+          {{localize "VILEBORN.Items.Don.HeritageParent"}}
+        </label>
+        <input type="text" name="system.heritageOrigine" value="{{system.heritageOrigine}}" style="width: 100%;" />
+      </div>
+
+      <label style="display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-weight: 600; margin-top: 14px;">
+        <input type="checkbox" name="system.coche" {{checked system.coche}} />
+        <span>{{localize "VILEBORN.Items.Don.Coche"}}</span>
+      </label>
+
+      <label style="display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-weight: 600; margin-top: 14px;">
+        <input type="checkbox" name="system.necessiteAction" {{checked system.necessiteAction}} />
+        <span>{{localize "VILEBORN.Items.Don.NecessiteAction"}}</span>
+      </label>
+    </div>
+
+    <div>
+      <div class="vb-section-title" style="color: var(--vb-state-success);">{{localize "VILEBORN.Items.Don.EffetPositif"}}</div>
+      <div style="background: rgba(245, 246, 248, 0.9); border: var(--vb-border-thin); border-radius: 5px; padding: 6px; min-height: 110px;">
+        {{editor enrichedEffetPositif target="system.effetPositif" button=true owner=owner editable=editable engine="prosemirror"}}
+      </div>
+    </div>
+
+    <div>
+      <div class="vb-section-title danger">{{localize "VILEBORN.Items.Don.EffetNegatif"}}</div>
+      <div style="background: rgba(245, 246, 248, 0.9); border: 1px solid var(--vb-accent-blood); border-radius: 5px; padding: 6px; min-height: 110px;">
+        {{editor enrichedEffetNegatif target="system.effetNegatif" button=true owner=owner editable=editable engine="prosemirror"}}
+      </div>
+    </div>
+  </div>
+</section>

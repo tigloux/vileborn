@@ -1,0 +1,29 @@
+<section class="tab vb-tab-progression {{tab.cssClass}}" data-group="primary" data-tab="progression">
+  <header class="vb-tab-header">
+    <h2 class="vb-section-title">{{localize "VILEBORN.Paria.Actes.Label"}}</h2>
+  </header>
+
+  <div class="vb-actes-grid">
+    {{#each actesList as |acte|}}
+      <article class="vb-acte-card">
+        <h3 class="vb-acte-title">{{acte.label}}</h3>
+        <ul class="vb-acte-cases">
+          {{#each acte.cases as |c|}}
+            <li class="vb-acte-case-item">
+              <button
+                type="button"
+                class="vb-pip progression {{#if c.checked}}checked{{/if}}"
+                data-action="toggleProgressionCase"
+                data-path="{{c.path}}"
+                data-acte="{{acte.key}}"
+                data-case="{{c.key}}"
+                aria-label="{{c.label}}"
+              ></button>
+              <span class="vb-acte-case-label">{{c.label}}</span>
+            </li>
+          {{/each}}
+        </ul>
+      </article>
+    {{/each}}
+  </div>
+</section>

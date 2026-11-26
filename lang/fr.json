@@ -1,0 +1,273 @@
+{
+  "TYPES": {
+    "Actor": {
+      "paria": "Paria",
+      "defi": "Défi / Nuisible"
+    },
+    "Item": {
+      "origine": "Origine",
+      "heritage": "Sombre Héritage",
+      "aptitude": "Aptitude",
+      "don": "Don d'Obscurité",
+      "pulsion": "Pulsion",
+      "trait": "Trait",
+      "ressource": "Ressource"
+    }
+  },
+  "VILEBORN": {
+    "SystemTitle": "Vileborn",
+    "Common": {
+      "Cancel": "Annuler",
+      "Confirm": "Confirmer",
+      "Close": "Fermer",
+      "Yes": "Oui",
+      "No": "Non"
+    },
+    "Sheets": {
+      "Paria": "Feuille de Paria",
+      "Defi": "Feuille de Défi / Nuisible",
+      "Item": "Feuille d'Objet Vileborn"
+    },
+    "Approches": {
+      "Label": "Approches",
+      "force": "Force",
+      "volonte": "Volonté",
+      "influence": "Influence",
+      "raison": "Raison",
+      "precision": "Précision",
+      "subterfuge": "Subterfuge"
+    },
+    "Etats": {
+      "Label": "États",
+      "angoisse": "Angoisse",
+      "epuisement": "Épuisement",
+      "honte": "Honte",
+      "peur": "Peur",
+      "confusion": "Confusion",
+      "colere": "Colère",
+      "horsJeu": "Hors jeu",
+      "Hints": {
+        "Angoisse": "-1 sur Raison, Précision et Subterfuge.",
+        "Epuisement": "-1 sur Force, Volonté et Influence.",
+        "Honte": "Impossible d'utiliser la Personnalité.",
+        "Peur": "Impossible d'utiliser la Formation.",
+        "Confusion": "Impossible d'utiliser les Mobiles.",
+        "Colere": "Impossible d'utiliser les Liens."
+      }
+    },
+    "FamillesNuisibles": {
+      "Label": "Catégorie / Famille",
+      "arcanes": "Arcanés",
+      "dechus": "Déchus",
+      "enchantes": "Enchantés",
+      "ferals": "Férals",
+      "ombres": "Ombres",
+      "sylvans": "Sylvans",
+      "vampires": "Vampires",
+      "autre": "Autre défi"
+    },
+    "Tabs": {
+      "Paria": "Paria",
+      "Principal": "Principal",
+      "Pouvoirs": "Pouvoirs & Dons",
+      "Ressources": "Ressources",
+      "Recit": "Récit & Liens",
+      "Progression": "Progression",
+      "Description": "Description",
+      "Details": "Détails mécaniques",
+      "Effects": "Effets actifs"
+    },
+    "Progression": {
+      "approche": "Approche (+1 cran)",
+      "personnalite": "Trait de Personnalité",
+      "formation": "Trait de Formation",
+      "don": "Nouveau Don"
+    },
+    "Item": {
+      "New": "Nouveau : {type}"
+    },
+    "Paria": {
+      "Nom": "Nom du Paria",
+      "Devise": "Devise",
+      "Origine": "Origine",
+      "SombreHeritage": "Sombre Héritage",
+      "Blessures": "Blessures",
+      "JaugeHeritage": "Jauge de Sombre Héritage",
+      "Pulsion": "Pulsion",
+      "CederPulsion": "Céder à la Pulsion",
+      "Traits": {
+        "Personnalite": "Personnalité",
+        "Formation": "Formation",
+        "Ajouter": "Ajouter un trait"
+      },
+      "Mobiles": {
+        "Label": "Mobiles",
+        "Aspiration": "Aspiration",
+        "Devoir": "Devoir"
+      },
+      "Liens": {
+        "Label": "Liens",
+        "Ajouter": "Ajouter un Lien",
+        "Intensite": "Intensité"
+      },
+      "Actes": {
+        "Label": "Progression par Actes",
+        "Acte1": "Acte I",
+        "Acte2": "Acte II",
+        "Acte3": "Acte III",
+        "NouvelActe": "Débuter un nouvel Acte"
+      }
+    },
+    "Defi": {
+      "EstNuisible": "Implique un Nuisible (Dé d'Obscurité 1d12)",
+      "Progression": "Piste de progression",
+      "Difficultes": "Modificateurs de difficulté par Approche",
+      "TableObscurite": "Table du Dé d'Obscurité (1d12)",
+      "Seuil": "Seuil",
+      "Declencheurs": "Déclencheurs (Cases rouges)",
+      "CaseNumero": "Case n°",
+      "ReglesSpeciales": "Règles spéciales"
+    },
+    "Items": {
+      "Origine": {
+        "ApprochesBonus": "Approches d'évolution (+1 cran)",
+        "SuggestionsPersonnalite": "Traits de Personnalité suggérés",
+        "SuggestionsFormation": "Traits de Formation suggérés",
+        "AptitudesDisponibles": "Aptitudes proposées"
+      },
+      "Heritage": {
+        "ApprochesBonus": "Approches d'évolution (+1 cran)",
+        "PulsionResume": "Résumé de la Pulsion",
+        "PulsionDescription": "Description de la Pulsion",
+        "PulsionPaliers": "Paliers d'Intensité",
+        "DonsDisponibles": "Dons de Sombre Héritage"
+      },
+      "Aptitude": {
+        "OrigineParente": "Origine associée",
+        "Condition": "Condition d'activation",
+        "Coche": "Activée / Utilisée"
+      },
+      "Don": {
+        "HeritageParent": "Sombre Héritage associé",
+        "Coche": "Don coché (actif)",
+        "NecessiteAction": "Nécessite une Action ou un Tour",
+        "EffetPositif": "Bénéfice du Don",
+        "EffetNegatif": "Contrepartie / Malédiction"
+      },
+      "Trait": {
+        "Categorie": "Catégorie de Trait",
+        "Personnalite": "Personnalité",
+        "Formation": "Formation",
+        "Bloque": "Trait bloqué"
+      },
+      "Ressource": {
+        "Categorie": "Type de Ressource",
+        "Permanente": "Permanente",
+        "Consommable": "Consommable",
+        "Quantite": "Charges / Quantité",
+        "Consommee": "Épuisée / Barrée",
+        "FamilleCible": "Famille de Nuisible ciblée",
+        "Utiliser": "Utiliser la ressource"
+      }
+    },
+    "Rolls": {
+      "DialogTitle": "Lancer un jet — Vileborn",
+      "RollType": "Type de jet",
+      "Types": {
+        "Test": "Test",
+        "Reaction": "Réaction",
+        "TestShort": "Test",
+        "ReactionShort": "Réaction"
+      },
+      "test": "Test (Action active)",
+      "reaction": "Réaction (Jet passif / défensif)",
+      "Approach": "Approche",
+      "Approche": "Approche",
+      "DieSize": "Taille du dé d'Approche",
+      "TraitsSection": "Traits",
+      "UsePersonality": "Personnalité",
+      "UseTraining": "Formation",
+      "SelectTraitPlaceholder": "— Choisir un trait —",
+      "AdvantageState": "Avantage / Désavantage",
+      "Advantage": {
+        "Normal": "Normal",
+        "Advantage": "Avantage",
+        "Disadvantage": "Désavantage"
+      },
+      "ExploreHeritageOption": "Oui (+1d12 — coche la case {next}/3, complication sur {threshold}+)",
+      "HeritageMaxed": "Impossible (3/3 cases déjà cochées — cédez à votre Pulsion)",
+      "normal": "Normal",
+      "avantage": "Avantage",
+      "desavantage": "Désavantage",
+      "Difficulty": "Difficulté cible",
+      "DifficultyShort": "Dif.",
+      "ObscuritySection": "Explorer ton Sombre Héritage ?",
+      "IsObscure": "Test Obscur",
+      "testObscur": "Oui (+1d12 d'Obscurité)",
+      "HeritageBoxes": "Cases d'Héritage cochées (Intensité Obscurité)",
+      "HeritageIntensity": "Intensité du Sombre Héritage",
+      "Intensity": {
+        "Low": "Basse",
+        "Normal": "Moyenne",
+        "High": "Haute"
+      },
+      "ManualModifier": "Modificateur manuel",
+      "ManualMod": "Modificateur manuel",
+      "RollButton": "Lancer les dés",
+      "CancelButton": "Annuler",
+      "RerollAdvantage": "Relancer avec Avantage",
+      "UseAdvantageReroll": "Relancer un dé avec Avantage",
+      "Rerolled": "Relancé",
+      "ObscurityDie": "Obscurité",
+      "IntensityThreshold": "Seuil d'Intensité",
+      "ThresholdShort": "Seuil",
+      "DiscardedDice": "Dés écartés",
+      "Successes": "Réussites",
+      "Complications": "Complications",
+      "ObscurityComplication": "Complication d'Obscurité !",
+      "Summary": {
+        "Successes": "Réussites",
+        "Complications": "Complications",
+        "ObscurityComplication": "Complication d'Obscurité"
+      },
+      "AlertAngoisse": "Angoisse active : -1 sur l'approche {approach} (Raison, Précision, Subterfuge).",
+      "AlertEpuisement": "Épuisement actif : -1 sur l'approche {approach} (Force, Volonté, Influence).",
+      "AlertHonte": "État Honte actif sur le Paria : vérifiez l'éligibilité des traits de Personnalité.",
+      "AlertPeur": "État Peur actif sur le Paria : vérifiez l'éligibilité des traits de Formation.",
+      "Alerts": {
+        "Angoisse": "Angoisse active : -1 sur l'approche {approach} (Raison, Précision, Subterfuge).",
+        "Epuisement": "Épuisement actif : -1 sur l'approche {approach} (Force, Volonté, Influence).",
+        "Honte": "État Honte actif sur le Paria : vérifiez l'éligibilité des traits de Personnalité.",
+        "Peur": "État Peur actif sur le Paria : vérifiez l'éligibilité des traits de Formation."
+      }
+    },
+    "Wizard": {
+      "OrigineTitle": "Assistant d'Origine — {name}",
+      "HeritageTitle": "Assistant de Sombre Héritage — {name}",
+      "ConfirmReplaceTitle": "Remplacer l'élément existant ?",
+      "ConfirmReplaceOrigine": "Ce Paria possède déjà une Origine. Souhaitez-vous la remplacer ?",
+      "ConfirmReplaceHeritage": "Ce Paria possède déjà un Sombre Héritage. Souhaitez-vous le remplacer ?",
+      "SelectApproche": "Choisir l'Approche à augmenter (+1 cran de dé)",
+      "SelectAptitude": "Choisir l'Aptitude de départ",
+      "SelectDon": "Choisir le Don de départ",
+      "SelectTraitsPersonnalite": "Sélectionner des Traits de Personnalité suggérés",
+      "SelectTraitsFormation": "Sélectionner des Traits de Formation suggérés",
+      "Apply": "Appliquer au Paria"
+    },
+    "Dialog": {
+      "CederPulsion": {
+        "Content": "{name} cède à sa Pulsion : toutes les cases cochées de Sombre Héritage et de Dons seront réinitialisées."
+      }
+    },
+    "Notifications": {
+      "EndOfScene": "Fin de scène : états temporaires et effets dissipés.",
+      "TriggerActivated": "Déclencheur activé (Case {case}) : {name}",
+      "HorsJeu": "{name} subit sa 4e Blessure et passe Hors jeu !",
+      "StateToWound": "L'état {state} était déjà actif : {name} subit +1 Blessure.",
+      "RessourceUsed": "{name} utilise {item}.",
+      "RessourceDepleted": "{item} est désormais épuisée.",
+      "DeleteItemTitle": "Supprimer l'élément",
+      "DeleteItemConfirm": "Confirmez-vous la suppression définitive de {name} ?"
+    }
+  }
+}

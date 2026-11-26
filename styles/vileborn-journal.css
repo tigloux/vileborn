@@ -1,0 +1,631 @@
+/* ==========================================================================
+   VILEBORN — STYLES DES JOURNAUX FOUNDRY VTT V14 (Mode Lecture uniquement)
+   Préserve l'intégrité native des éditeurs ProseMirror et HTML (CodeMirror)
+   ========================================================================== */
+
+/* 1. RENDU LECTURE UNIQUEMENT (.journal-entry = fenêtre de lecture principale) */
+.journal-sheet.journal-entry .journal-entry-pages,
+.journal-sheet.journal-entry .journal-entry-page {
+  background-color: var(--vb-bg-parchment, #F5F6F8);
+  color: var(--vb-text-ink, #1A1D20);
+  font-family: var(--vb-font-body, "Crimson Pro", Georgia, serif);
+}
+
+.journal-sheet.journal-entry .journal-page-header h1,
+.journal-sheet.journal-entry .journal-page-header h2,
+.journal-sheet.journal-entry .journal-page-header h3 {
+  font-family: var(--vb-font-display, "Cinzel", Georgia, serif);
+  color: var(--vb-bg-night, #152330);
+  border-bottom: 2px solid var(--vb-accent-starlight, #B59E6D);
+  padding-bottom: 4px;
+}
+
+.journal-sheet.journal-entry .journal-page-content {
+  font-family: var(--vb-font-body, "Crimson Pro", Georgia, serif);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--vb-text-ink, #1A1D20);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.5rem 0.75rem 2rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content * {
+  box-sizing: border-box;
+}
+
+/* 2. PROTECTION DE L'ÉDITEUR (ProseMirror & CodeMirror) */
+.journal-entry-page:not(.journal-entry) prose-mirror,
+.journal-entry-page:not(.journal-entry) .editor,
+.journal-entry-page:not(.journal-entry) .editor-content,
+.journal-entry-page:not(.journal-entry) .ProseMirror,
+.journal-entry-page:not(.journal-entry) .cm-editor {
+  background: #FFFFFF;
+  color: #1A1D20;
+  font-family: var(--vb-font-body, "Crimson Pro", Georgia, serif);
+  max-width: none;
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+}
+
+.journal-entry-page:not(.journal-entry) prose-mirror menu {
+  background: var(--vb-bg-night, #152330);
+  color: var(--vb-text-light, #F2F4F7);
+  border-bottom: 1.5px solid var(--vb-accent-starlight, #B59E6D);
+}
+
+.journal-entry-page:not(.journal-entry) prose-mirror menu button {
+  color: var(--vb-text-light, #F2F4F7);
+}
+
+.journal-entry-page:not(.journal-entry) prose-mirror menu button:hover,
+.journal-entry-page:not(.journal-entry) prose-mirror menu button.active {
+  background: var(--vb-bg-night-elevated, #1E3142);
+  color: var(--vb-accent-starlight, #B59E6D);
+}
+
+.journal-entry-page:not(.journal-entry) .cm-editor,
+.journal-entry-page:not(.journal-entry) .cm-content {
+  font-family: monospace;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   3. EN-TÊTE DE CHAPITRE & ÉPIGRAPHE (Lecture)
+   -------------------------------------------------------------------------- */
+.journal-sheet.journal-entry .journal-page-content header.chapter-header {
+  background-color: var(--vb-bg-night, #152330);
+  color: var(--vb-text-light, #F2F4F7);
+  text-align: center;
+  padding: 1.5rem 1.75rem;
+  border-radius: 6px;
+  border-top: 3px solid var(--vb-accent-starlight, #B59E6D);
+  border-bottom: 3px solid var(--vb-accent-blood, #9E1418);
+  margin-bottom: 1.75rem;
+  box-shadow: var(--vb-shadow-card, 0 2px 6px rgba(21, 35, 48, 0.12));
+}
+
+.journal-sheet.journal-entry .journal-page-content .chapter-kicker {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--vb-accent-starlight, #B59E6D);
+  margin-bottom: 0.3rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content header.chapter-header h1 {
+  font-family: var(--vb-font-display, "Cinzel", Georgia, serif);
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  border: none;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content .chapter-subtitle {
+  font-family: var(--vb-font-body, "Crimson Pro", Georgia, serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--vb-accent-starlight, #B59E6D);
+  margin-bottom: 1rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content blockquote.epigraph {
+  max-width: 680px;
+  margin: 1rem auto 0;
+  padding: 0.85rem 1.25rem;
+  background: rgba(30, 49, 66, 0.75);
+  border-left: 3px solid var(--vb-accent-starlight, #B59E6D);
+  border-right: none;
+  border-top: none;
+  border-bottom: none;
+  border-radius: 0 4px 4px 0;
+  font-style: italic;
+  color: var(--vb-text-light, #F2F4F7);
+  text-align: left;
+}
+
+.journal-sheet.journal-entry .journal-page-content blockquote.epigraph footer {
+  margin-top: 0.4rem;
+  font-style: normal;
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--vb-accent-starlight, #B59E6D);
+  text-align: right;
+}
+
+.journal-sheet.journal-entry .journal-page-content blockquote:not(.epigraph) {
+  background: var(--vb-bg-parchment-alt, #E9EDF1);
+  border-left: 3.5px solid var(--vb-accent-blood, #9E1418);
+  padding: 0.75rem 1.1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: var(--vb-text-ink, #1A1D20);
+}
+
+/* --------------------------------------------------------------------------
+   4. SOMMAIRE (TOC)
+   -------------------------------------------------------------------------- */
+.journal-sheet.journal-entry .journal-page-content nav.toc {
+  background: #FFFFFF;
+  border: 1px solid #B8C2CC;
+  border-left: 4px solid var(--vb-bg-night, #152330);
+  border-radius: 5px;
+  padding: 1rem 1.35rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--vb-shadow-card, 0 2px 6px rgba(21, 35, 48, 0.12));
+}
+
+.journal-sheet.journal-entry .journal-page-content nav.toc h2 {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--vb-bg-night, #152330);
+  border-bottom: 1px solid var(--vb-bg-mist, #CBD3DB);
+  padding-bottom: 0.4rem;
+  margin: 0 0 0.65rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content nav.toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.35rem 1.25rem;
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.journal-sheet.journal-entry .journal-page-content nav.toc a {
+  color: var(--vb-bg-night, #152330);
+  text-decoration: none;
+}
+
+.journal-sheet.journal-entry .journal-page-content nav.toc a:hover {
+  color: var(--vb-accent-blood, #9E1418);
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   5. TITRES DE SECTIONS & TERMES DE RÈGLES
+   -------------------------------------------------------------------------- */
+.journal-sheet.journal-entry .journal-page-content section.major-section {
+  margin-top: 2.25rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content h2.section-title {
+  font-family: var(--vb-font-display, "Cinzel", Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vb-bg-night, #152330);
+  border-bottom: 2px solid var(--vb-accent-blood, #9E1418);
+  padding-bottom: 0.3rem;
+  margin: 1.75rem 0 0.9rem;
+  text-align: left;
+}
+
+.journal-sheet.journal-entry .journal-page-content .lead-sentence,
+.journal-sheet.journal-entry .journal-page-content .family-tagline {
+  font-style: italic;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--vb-accent-blood-dark, #63090C);
+  margin: 0 0 0.85rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content h3 {
+  font-family: var(--vb-font-display, "Cinzel", Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--vb-bg-night, #152330);
+  border-bottom: 1px solid var(--vb-bg-mist, #CBD3DB);
+  padding-bottom: 0.2rem;
+  margin: 1.5rem 0 0.6rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content h4 {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vb-accent-blood, #9E1418);
+  margin: 1.1rem 0 0.4rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content .term {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-weight: 700;
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vb-bg-night, #152330);
+}
+
+/* --------------------------------------------------------------------------
+   6. GRILLES & ENCARTS (.grid-2, .grid-3, .card, .mech-box, .dialogue-box)
+   -------------------------------------------------------------------------- */
+.journal-sheet.journal-entry .journal-page-content .grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.journal-sheet.journal-entry .journal-page-content .grid-3,
+.journal-sheet.journal-entry .journal-page-content .aptitude-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+
+.journal-sheet.journal-entry .journal-page-content .card {
+  background: #FFFFFF;
+  border: 1px solid #B8C2CC;
+  border-radius: 5px;
+  padding: 0.95rem 1.15rem;
+  box-shadow: var(--vb-shadow-card, 0 2px 6px rgba(21, 35, 48, 0.12));
+}
+
+.journal-sheet.journal-entry .journal-page-content .card > h3:first-child,
+.journal-sheet.journal-entry .journal-page-content .card > h4:first-child {
+  margin-top: 0;
+}
+
+.journal-sheet.journal-entry .journal-page-content .card.highlight {
+  background: var(--vb-bg-parchment-alt, #E9EDF1);
+  border-left: 4px solid var(--vb-accent-starlight, #B59E6D);
+}
+
+.journal-sheet.journal-entry .journal-page-content .card.crimson {
+  background: #FFFFFF;
+  border-left: 4px solid var(--vb-accent-blood, #9E1418);
+}
+
+.journal-sheet.journal-entry .journal-page-content .mech-box {
+  background: var(--vb-bg-parchment-alt, #E9EDF1);
+  border: 1px solid #B8C2CC;
+  border-left: 4px solid var(--vb-bg-night, #152330);
+  border-radius: 5px;
+  padding: 0.95rem 1.2rem;
+  margin: 1rem 0;
+}
+
+.journal-sheet.journal-entry .journal-page-content .mech-box p {
+  margin: 0.35rem 0;
+}
+
+.journal-sheet.journal-entry .journal-page-content .step-card {
+  background: #FFFFFF;
+  border: 1px solid #B8C2CC;
+  border-top: 3px solid var(--vb-bg-night, #152330);
+  border-radius: 5px;
+  padding: 0.95rem 1.1rem;
+  box-shadow: var(--vb-shadow-card, 0 2px 6px rgba(21, 35, 48, 0.12));
+}
+
+.journal-sheet.journal-entry .journal-page-content .step-title {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-weight: 800;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vb-bg-night, #152330);
+  border-bottom: 1px solid var(--vb-bg-mist, #CBD3DB);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content .dialogue-box {
+  background: rgba(21, 35, 48, 0.05);
+  border-left: 3px solid var(--vb-accent-dusk, #5E497A);
+  border-radius: 0 4px 4px 0;
+  padding: 0.65rem 0.95rem;
+  margin: 0.75rem 0;
+  font-size: 0.98rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content .dialogue-box p {
+  margin: 0.25rem 0;
+}
+
+.journal-sheet.journal-entry .journal-page-content .speaker-paria {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-weight: 800;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vb-bg-night, #152330);
+  margin-right: 0.35rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content .speaker-obscurite {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-weight: 800;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vb-accent-blood, #9E1418);
+  margin-right: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. BLOCS ORIGINES & SOMBRES HÉRITAGES
+   -------------------------------------------------------------------------- */
+.journal-sheet.journal-entry .journal-page-content .entity-block {
+  background: #FFFFFF;
+  border: 1.5px solid var(--vb-bg-night, #152330);
+  border-radius: 6px;
+  padding: 1.25rem 1.45rem;
+  margin: 1.75rem 0;
+  box-shadow: var(--vb-shadow-card, 0 2px 6px rgba(21, 35, 48, 0.12));
+}
+
+.journal-sheet.journal-entry .journal-page-content .entity-header {
+  background-color: var(--vb-bg-night, #152330);
+  color: var(--vb-text-light, #F2F4F7);
+  margin: -1.25rem -1.45rem 1rem;
+  padding: 0.9rem 1.45rem;
+  border-radius: 4px 4px 0 0;
+  border-bottom: 2px solid var(--vb-accent-starlight, #B59E6D);
+}
+
+.journal-sheet.journal-entry .journal-page-content .entity-type {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--vb-accent-starlight, #B59E6D);
+}
+
+.journal-sheet.journal-entry .journal-page-content .entity-header h3 {
+  font-family: var(--vb-font-display, "Cinzel", Georgia, serif);
+  font-size: 1.45rem;
+  color: #FFFFFF;
+  border: none;
+  margin: 0.15rem 0 0.25rem;
+  padding: 0;
+  text-transform: uppercase;
+}
+
+.journal-sheet.journal-entry .journal-page-content .entity-tagline {
+  font-style: italic;
+  color: var(--vb-accent-starlight, #B59E6D);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.journal-sheet.journal-entry .journal-page-content .aptitude-card {
+  background: var(--vb-bg-parchment, #F5F6F8);
+  border: 1px solid #B8C2CC;
+  border-left: 3.5px solid var(--vb-accent-starlight, #B59E6D);
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content .aptitude-title {
+  font-family: var(--vb-font-display, "Cinzel", Georgia, serif);
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--vb-bg-night, #152330);
+  margin-bottom: 0.25rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content .aptitude-flavor {
+  font-style: italic;
+  color: var(--vb-text-muted, #525D68);
+  font-size: 0.92rem;
+  margin-bottom: 0.45rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content .don-card {
+  background: var(--vb-bg-parchment, #F5F6F8);
+  border: 1px solid #B8C2CC;
+  border-top: 3px solid var(--vb-accent-dusk, #5E497A);
+  border-radius: 5px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.journal-sheet.journal-entry .journal-page-content .don-title {
+  font-family: var(--vb-font-display, "Cinzel", Georgia, serif);
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--vb-accent-dusk-dark, #3B2C50);
+  border-bottom: 1px solid var(--vb-bg-mist, #CBD3DB);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.45rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content .don-effect {
+  margin-bottom: 0.55rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content .don-drawback {
+  border-top: 1px dashed rgba(158, 20, 24, 0.35);
+  padding-top: 0.45rem;
+  color: var(--vb-accent-blood-dark, #63090C);
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. FICHES DE DÉFIS & NUISIBLES
+   -------------------------------------------------------------------------- */
+.journal-sheet.journal-entry .journal-page-content .defi-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--vb-accent-blood-dark, #63090C);
+  border-radius: 6px;
+  padding: 1.2rem 1.4rem;
+  margin: 1.5rem 0;
+  box-shadow: var(--vb-shadow-card, 0 2px 6px rgba(21, 35, 48, 0.12));
+}
+
+.journal-sheet.journal-entry .journal-page-content .defi-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--vb-bg-night, #152330);
+  color: var(--vb-text-light, #F2F4F7);
+  margin: -1.2rem -1.4rem 1rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 4px 4px 0 0;
+  border-bottom: 2.5px solid var(--vb-accent-blood, #9E1418);
+}
+
+.journal-sheet.journal-entry .journal-page-content .defi-type {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--vb-accent-starlight, #B59E6D);
+}
+
+.journal-sheet.journal-entry .journal-page-content .defi-title-group h3 {
+  font-family: var(--vb-font-display, "Cinzel", Georgia, serif);
+  font-size: 1.38rem;
+  color: #FFFFFF;
+  border: none;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  text-transform: uppercase;
+}
+
+.journal-sheet.journal-entry .journal-page-content .track-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.journal-sheet.journal-entry .journal-page-content .track-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--vb-accent-starlight, #B59E6D);
+  background: var(--vb-bg-night-elevated, #1E3142);
+  color: var(--vb-text-light, #F2F4F7);
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.journal-sheet.journal-entry .journal-page-content .track-box.trigger {
+  background: var(--vb-accent-blood, #9E1418);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: 0 0 6px rgba(158, 20, 24, 0.7);
+}
+
+.journal-sheet.journal-entry .journal-page-content .badge-d12 {
+  display: inline-block;
+  min-width: 38px;
+  text-align: center;
+  padding: 0.15rem 0.45rem;
+  background: var(--vb-accent-dusk, #5E497A);
+  border: 1px solid var(--vb-accent-dusk-dark, #3B2C50);
+  color: #FFFFFF;
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-weight: 800;
+  font-size: 0.76rem;
+  border-radius: 4px;
+}
+
+.journal-sheet.journal-entry .journal-page-content .badge-trigger {
+  display: inline-block;
+  min-width: 38px;
+  text-align: center;
+  padding: 0.15rem 0.45rem;
+  background: var(--vb-accent-blood, #9E1418);
+  border: 1px solid var(--vb-accent-blood-dark, #63090C);
+  color: #FFFFFF;
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-weight: 800;
+  font-size: 0.76rem;
+  border-radius: 4px;
+}
+
+.journal-sheet.journal-entry .journal-page-content .special-rules-box {
+  background: var(--vb-accent-blood-tint, rgba(158, 20, 24, 0.12));
+  border-left: 3.5px solid var(--vb-accent-blood, #9E1418);
+  padding: 0.75rem 1rem;
+  border-radius: 0 4px 4px 0;
+  margin-top: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. TABLEAUX
+   -------------------------------------------------------------------------- */
+.journal-sheet.journal-entry .journal-page-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0 1.15rem;
+  font-size: 0.96rem;
+  background: #FFFFFF;
+}
+
+.journal-sheet.journal-entry .journal-page-content th,
+.journal-sheet.journal-entry .journal-page-content td {
+  border: 1px solid #B8C2CC;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.journal-sheet.journal-entry .journal-page-content thead th {
+  background: var(--vb-bg-night, #152330);
+  color: var(--vb-accent-starlight, #B59E6D);
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.journal-sheet.journal-entry .journal-page-content tbody tr:nth-child(even) td {
+  background: var(--vb-bg-parchment-alt, #E9EDF1);
+}
+
+.journal-sheet.journal-entry .journal-page-content table.diff-table th,
+.journal-sheet.journal-entry .journal-page-content table.diff-table td {
+  text-align: center;
+  padding: 0.4rem 0.5rem;
+}
+
+.journal-sheet.journal-entry .journal-page-content table.diff-table td {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--vb-bg-night, #152330);
+  background: var(--vb-bg-parchment, #F5F6F8);
+}
+
+.journal-sheet.journal-entry .journal-page-content .page-marker {
+  font-family: var(--vb-font-ui, "Montserrat", sans-serif);
+  font-size: 0.72rem;
+  color: var(--vb-text-muted, #525D68);
+  text-align: right;
+  margin-top: 0.75rem;
+}

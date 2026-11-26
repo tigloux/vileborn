@@ -1,0 +1,109 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="pouvoirs">
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 14px;">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span class="vb-section-title" style="margin: 0; flex: 1;">{{localize "TYPES.Item.aptitude"}}</span>
+        {{#if editable}}
+          <button type="button" data-action="createItem" data-type="aptitude" title="Ajouter">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        {{/if}}
+      </div>
+
+      {{#each itemsByType.aptitudes as |item|}}
+        <div data-item-id="{{item.id}}" style="background: rgba(245, 246, 248, 0.9); border: var(--vb-border-thin); border-radius: 5px; padding: 8px 10px; margin-bottom: 8px; box-shadow: var(--vb-shadow-card);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="vb-pip {{#if item.system.coche}}checked{{/if}}"
+                    data-action="toggleItemCoche"
+                    data-field="coche"></span>
+              <strong style="font-family: var(--vb-font-display); font-size: 0.95rem;">{{item.name}}</strong>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <a data-action="chatItem" title="Envoyer dans le chat"><i class="fa-solid fa-comment"></i></a>
+              <a data-action="editItem" title="Éditer"><i class="fa-solid fa-edit"></i></a>
+              {{#if ../editable}}
+                <a data-action="deleteItem" title="Supprimer"><i class="fa-solid fa-trash"></i></a>
+              {{/if}}
+            </div>
+          </div>
+          {{#if item.system.condition}}
+            <div style="font-size: 0.82rem; font-style: italic; color: var(--vb-text-muted); margin-bottom: 4px;">
+              {{item.system.condition}}
+            </div>
+          {{/if}}
+          <div style="font-size: 0.9rem;">{{{item.system.description}}}</div>
+        </div>
+      {{/each}}
+    </div>
+
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span class="vb-section-title" style="margin: 0; flex: 1;">{{localize "TYPES.Item.don"}}</span>
+        {{#if editable}}
+          <button type="button" data-action="createItem" data-type="don" title="Ajouter">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        {{/if}}
+      </div>
+
+      {{#each itemsByType.dons as |item|}}
+        <div data-item-id="{{item.id}}" style="background: rgba(245, 246, 248, 0.9); border: 1px solid var(--vb-accent-dusk); border-radius: 5px; padding: 8px 10px; margin-bottom: 8px; box-shadow: var(--vb-shadow-card);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="vb-pip dusk {{#if item.system.coche}}checked{{/if}}"
+                    data-action="toggleItemCoche"
+                    data-field="coche"></span>
+              <strong style="font-family: var(--vb-font-display); font-size: 0.95rem; color: var(--vb-accent-dusk-dark);">{{item.name}}</strong>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <a data-action="chatItem" title="Envoyer dans le chat"><i class="fa-solid fa-comment"></i></a>
+              <a data-action="editItem" title="Éditer"><i class="fa-solid fa-edit"></i></a>
+              {{#if ../editable}}
+                <a data-action="deleteItem" title="Supprimer"><i class="fa-solid fa-trash"></i></a>
+              {{/if}}
+            </div>
+          </div>
+          <div style="font-size: 0.9rem;">{{{item.system.description}}}</div>
+          {{#if item.system.effetPositif}}
+            <div style="font-size: 0.88rem; color: var(--vb-state-success); margin-top: 4px;">
+              {{{item.system.effetPositif}}}
+            </div>
+          {{/if}}
+          {{#if item.system.effetNegatif}}
+            <div style="font-size: 0.88rem; color: var(--vb-accent-blood); margin-top: 4px;">
+              {{{item.system.effetNegatif}}}
+            </div>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
+  </div>
+
+  <div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <span class="vb-section-title" style="margin: 0; flex: 1;">{{localize "VILEBORN.Paria.Pulsion"}}</span>
+      {{#if editable}}
+        <button type="button" data-action="createItem" data-type="pulsion" title="Ajouter">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      {{/if}}
+    </div>
+
+    {{#each itemsByType.pulsions as |item|}}
+      <div data-item-id="{{item.id}}" class="vb-heritage-box" style="text-align: left; margin-bottom: 8px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+          <h3 style="margin: 0; color: var(--vb-accent-dusk);">{{item.name}}</h3>
+          <div style="display: flex; gap: 6px;">
+            <a data-action="chatItem" title="Envoyer dans le chat"><i class="fa-solid fa-comment"></i></a>
+            <a data-action="editItem" title="Éditer"><i class="fa-solid fa-edit"></i></a>
+            {{#if ../editable}}
+              <a data-action="deleteItem" title="Supprimer"><i class="fa-solid fa-trash"></i></a>
+            {{/if}}
+          </div>
+        </div>
+        <div style="font-size: 0.92rem;">{{{item.system.description}}}</div>
+      </div>
+    {{/each}}
+  </div>
+</section>

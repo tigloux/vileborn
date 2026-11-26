@@ -1,0 +1,158 @@
+<div class="vileborn-chat-card vb-roll-card {{#if isSuccessOutcome}}is-full-success{{/if}} {{#if isMixedOutcome}}is-mixed-success{{/if}} {{#if isFailureOutcome}}is-failure{{/if}}"
+     data-roll-type="{{rollType}}">
+  {{!-- En-tête : Type de jet, Approche, Dé utilisé et Badge de Difficulté --}}
+  <header class="vb-card-header">
+    <div class="vb-card-heading">
+      <span class="vb-roll-type-tag">
+        {{#if (eq rollType "reaction")}}
+          {{localize "VILEBORN.Rolls.Types.ReactionShort"}}
+        {{else}}
+          {{localize "VILEBORN.Rolls.Types.TestShort"}}
+        {{/if}}
+      </span>
+      <h3 class="vb-card-title">
+        {{approachLabel}} <span class="vb-card-die">(d{{dieSize}})</span>
+      </h3>
+    </div>
+
+    <span class="vb-difficulty-badge" title="{{localize "VILEBORN.Rolls.Difficulty"}}">
+      {{localize "VILEBORN.Rolls.DifficultyShort"}} {{difficulty}}
+    </span>
+  </header>
+
+  {{!-- Sous-en-tête : Nom du Paria et état Avantage / Désavantage --}}
+  {{#if (or actorName (ne advantageState "normal"))}}
+    <div class="vb-card-meta">
+      {{#if actorName}}
+        <span class="vb-card-actor">{{actorName}}</span>
+      {{/if}}
+
+      {{#if targetName}}
+      <span class="vb-state-pill">
+        <i class="fa-solid fa-crosshairs"></i> {{targetName}}
+      </span>
+      {{/if}}
+
+      {{#if (eq advantageState "advantage")}}
+        <span class="vb-state-pill vb-state-pill--advantage">
+          {{localize "VILEBORN.Rolls.Advantage.Advantage"}}
+        </span>
+      {{else if (eq advantageState "disadvantage")}}
+        <span class="vb-state-pill vb-state-pill--disadvantage">
+          {{localize "VILEBORN.Rolls.Advantage.Disadvantage"}}
+        </span>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{!-- Alertes d'États actifs sur le Paria --}}
+  {{#if alerts.length}}
+    <div class="vb-card-alerts">
+      {{#each alerts as |alert|}}
+        <div class="vb-card-alert vb-card-alert--{{alert.severity}}" data-alert-type="{{alert.type}}">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>{{alert.label}}</span>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{!-- Réserve de dés lancés (Meilleur résultat conservé mis en évidence) --}}
+  <div class="vb-dice-pool">
+    {{#each dice as |die|}}
+      <div class="vb-die-chip {{#if die.isKept}}is-kept {{else}}is-discarded {{/if}}{{#if die.isSuccess}}is-success success{{/if}} {{#if die.isMixed}}is-mixed{{/if}} {{#if die.isComplication}}is-complication complication{{/if}} {{#if die.rerolled}}is-rerolled{{/if}}"
+           data-die-index="{{die.index}}"
+           title="{{die.source}} — Brut : {{die.raw}}{{#if die.rerolled}} (Relancé, précédent : {{die.previousRaw}}){{/if}}">
+        <span class="vb-die-source">{{die.source}}</span>
+        <strong class="vb-die-value">{{die.adjusted}}</strong>
+        {{#if die.isKept}}
+          <span class="vb-die-tag">Retenu</span>
+        {{/if}}
+        {{#if die.rerolled}}
+          <span class="vb-die-tag vb-die-tag--rerolled">
+            <i class="fa-solid fa-rotate-right"></i> {{localize "VILEBORN.Rolls.Rerolled"}}
+          </span>
+        {{/if}}
+      </div>
+    {{/each}}
+  </div>
+  
+    {{!-- Dé d'Obscurité (1d12) --}}
+  {{#if obscurityDice}}
+    <div class="vb-dice-pool">
+      <div class="vb-die-chip is-obscurity obscurity {{#if obscurityDice.isKept}}is-kept{{/if}} {{#if obscurityDice.isObscurityComplication}}is-obscurity-complication{{/if}}"
+           title="{{localize "VILEBORN.Rolls.ObscurityDie"}} (1d12) — {{localize "VILEBORN.Rolls.IntensityThreshold"}} : {{obscurityDice.intensityThreshold}}+">
+        <span class="vb-die-source">{{localize "VILEBORN.Rolls.ObscurityDie"}}</span>
+        <strong class="vb-die-value">{{obscurityDice.raw}}</strong>
+        {{#if obscurityDice.isKept}}
+          <span class="vb-die-tag">Retenu</span>
+        {{else}}
+          <span class="vb-die-tag vb-die-tag--threshold">
+            {{localize "VILEBORN.Rolls.ThresholdShort"}} {{obscurityDice.intensityThreshold}}+
+          </span>
+        {{/if}}
+      </div>
+    </div>
+  {{/if}}
+  
+
+  {{!-- Dés écartés sur une Réaction avec Avantage / Désavantage (kh1 / kl1) --}}
+  {{#if discardedDice.length}}
+    <div class="vb-discarded-dice">
+      <span class="vb-discarded-label">{{localize "VILEBORN.Rolls.DiscardedDice"}} :</span>
+      {{#each discardedDice as |disc|}}
+        <span class="vb-die-chip is-discarded">{{disc.adjusted}}</span>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{!-- Bilan récapitulatif : Réussites, Complications et Complication d'Obscurité --}}
+  <div class="vb-card-summary">
+    <div class="vb-summary-item vb-summary-success">
+      <span class="vb-summary-label">{{localize "VILEBORN.Rolls.Summary.Successes"}}</span>
+      <strong class="vb-summary-value">{{successesCount}}</strong>
+    </div>
+
+    <div class="vb-summary-item vb-summary-complication">
+      <span class="vb-summary-label">{{localize "VILEBORN.Rolls.Summary.Complications"}}</span>
+      <strong class="vb-summary-value">{{complicationsCount}}</strong>
+    </div>
+  </div>
+  
+  {{#if isObscure}}
+  <div class="vb-card-obscurity">
+    <div class="vb-summary-item vb-summary-obscurity {{#if obscurityComplication}}is-triggered{{/if}}">
+      <span class="vb-summary-label">{{localize "VILEBORN.Rolls.Summary.ObscurityComplication"}}</span>
+      <strong class="vb-summary-value">
+        {{#if obscurityComplication}}
+          {{localize "VILEBORN.Common.Yes"}}
+        {{else}}
+          {{localize "VILEBORN.Common.No"}}
+        {{/if}}
+      </strong>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if obscurityDice.nuisibleEffect}}
+    <div class="vb-card-alerts">
+      <div class="vb-card-alert vb-card-alert--danger">
+        <i class="fa-solid fa-skull"></i>
+        <span>
+          <strong>{{targetName}} ({{obscurityDice.nuisibleEffect.label}}) :</strong>
+          {{{obscurityDice.nuisibleEffect.effet}}}
+        </span>
+      </div>
+    </div>
+  {{/if}}
+  
+  {{!-- Bouton interactif de relance d'Avantage (1 dé en complication tant que non dépensé) --}}
+  {{#if advantageAvailable}}
+    <footer class="vb-card-actions">
+      <button type="button" class="vb-reroll-btn" data-action="rerollAdvantage">
+        <i class="fa-solid fa-rotate-right"></i>
+        <span>{{localize "VILEBORN.Rolls.UseAdvantageReroll"}}</span>
+      </button>
+    </footer>
+  {{/if}}
+</div>

@@ -1,0 +1,163 @@
+{
+  "id": "vileborn",
+  "title": "Vileborn",
+  "description": "Système de jeu de rôle gothique crépusculaire pour Foundry VTT V14.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Tigilou"
+    }
+  ],
+  "esmodules": [
+    "vileborn.mjs"
+  ],
+  "styles": [
+    "styles/vileborn.css",
+    "styles/vileborn-journal.css"
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "paria": {
+        "htmlFields": [
+          "ressources",
+          "notes"
+        ]
+      },
+      "defi": {
+        "htmlFields": [
+          "description",
+          "reglesSpeciales"
+        ]
+      }
+    },
+    "Item": {
+      "origine": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "heritage": {
+        "htmlFields": [
+          "description",
+          "pulsion.description",
+          "pulsion.paliers"
+        ]
+      },
+      "aptitude": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "don": {
+        "htmlFields": [
+          "description",
+          "effetPositif",
+          "effetNegatif"
+        ]
+      },
+      "pulsion": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trait": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "ressource": {
+        "htmlFields": [
+          "description",
+          "effetMecanique"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "origines",
+      "label": "Origines",
+      "path": "packs/origines",
+      "type": "Item",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "aptitudes",
+      "label": "Aptitudes d'Origine",
+      "path": "packs/aptitudes",
+      "type": "Item",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "heritages",
+      "label": "Sombres Héritages",
+      "path": "packs/heritages",
+      "type": "Item",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "dons",
+      "label": "Dons d'Obscurité",
+      "path": "packs/dons",
+      "type": "Item",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "ressources",
+      "label": "Ressources & Reliques",
+      "path": "packs/ressources",
+      "type": "Item",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "nuisibles-defis",
+      "label": "Nuisibles & Défis",
+      "path": "packs/nuisibles-defis",
+      "type": "Actor",
+      "system": "vileborn",
+      "ownership": {
+        "PLAYER": "LIMITED",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "grid": {
+    "type": 1,
+    "distance": 1.5,
+    "units": "m",
+    "diagonals": 0
+  },
+  "primaryTokenAttribute": "blessures",
+  "secondaryTokenAttribute": "heritage"
+}

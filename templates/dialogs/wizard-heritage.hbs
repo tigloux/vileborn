@@ -1,0 +1,162 @@
+<form class="vb-wizard-dialog flexcol" autocomplete="off">
+  {{!-- En-tête narratif du Sombre Héritage --}}
+  <header class="vb-wizard-header">
+    <img class="vb-wizard-icon" src="{{item.img}}" alt="{{item.name}}" />
+    <div class="vb-wizard-intro">
+      <h3>{{item.name}}</h3>
+      {{#if item.system.description}}
+        <div class="vb-wizard-desc">{{{item.system.description}}}</div>
+      {{/if}}
+    </div>
+  </header>
+
+  {{!-- 1. Évolution des 2 Approches bonus (+1 cran : d6 -> d8 -> d10) --}}
+  <fieldset class="vb-wizard-section">
+    <legend>
+      <i class="fa-solid fa-arrow-up-right-dots"></i>
+      {{localize "VILEBORN.Items.Heritage.ApprochesBonus"}}
+    </legend>
+    <div class="form-group">
+      <label class="vb-checkbox-label">
+        <input type="checkbox" name="applyApproches" checked />
+        <span>Appliquer automatiquement les évolutions d'Approches (+1 cran)</span>
+      </label>
+    </div>
+    {{#if approches.length}}
+      <ul class="vb-wizard-approches">
+        {{#each approches}}
+          <li class="vb-approche-pill">
+            <input type="hidden" name="approches" value="{{this.key}}" />
+            <strong>{{this.label}}</strong> :
+            <span class="vb-die-badge">d{{this.currentDie}}</span>
+            <i class="fa-solid fa-arrow-right"></i>
+            <span class="vb-die-badge vb-die-up">
+              {{#if (eq this.currentDie 6)}}d8{{else}}d10{{/if}}
+            </span>
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p class="notes">Aucune Approche bonus configurée sur ce Sombre Héritage.</p>
+    {{/if}}
+  </fieldset>
+
+  {{!-- 2. Encart récapitulatif de la Pulsion associée (créée automatiquement) --}}
+  {{#if pulsion}}
+    <fieldset class="vb-wizard-section vb-pulsion-callout">
+      <legend>
+        <i class="fa-solid fa-moon"></i>
+        {{localize "VILEBORN.Paria.Pulsion"}} (créée automatiquement)
+      </legend>
+      {{#if pulsion.resume}}
+        <p class="vb-pulsion-title"><strong>{{pulsion.resume}}</strong></p>
+      {{/if}}
+      {{#if pulsion.description}}
+        <div class="vb-pulsion-desc">{{{pulsion.description}}}</div>
+      {{/if}}
+      {{#if pulsion.paliers}}
+        <div class="vb-pulsion-paliers">{{{pulsion.paliers}}}</div>
+      {{/if}}
+    </fieldset>
+  {{/if}}
+
+  {{!-- 3. Sélection d'1 Don de départ parmi les linkedDocs (avec tirage aléatoire 1d10) --}}
+  <fieldset class="vb-wizard-section">
+    <legend>
+      <i class="fa-solid fa-hand-sparkles"></i>
+      {{localize "VILEBORN.Wizard.SelectDon"}}
+    </legend>
+    {{#if linkedDocs.length}}
+      <div class="form-group">
+        <label for="vb-heritage-don-select">Don d'Obscurité initial</label>
+        <div class="form-fields">
+          <select id="vb-heritage-don-select" name="selectedCapacityUuid">
+            {{#each linkedDocs}}
+              <option value="{{this.uuid}}">{{add @index 1}}. {{this.name}}</option>
+            {{/each}}
+          </select>
+          <button
+            type="button"
+            class="vb-random-don-btn"
+            title="Tirage aléatoire 1d10 parmi les Dons disponibles"
+            onclick="const sel=this.previousElementSibling; if(sel && sel.options.length){ sel.selectedIndex=Math.floor(Math.random()*sel.options.length); sel.dispatchEvent(new Event('change')); }"
+          >
+            <i class="fa-solid fa-dice-d10"></i> 1d10
+          </button>
+        </div>
+      </div>
+
+      <div class="vb-wizard-cards">
+        {{#each linkedDocs}}
+          <div class="vb-wizard-card vb-don-preview" data-uuid="{{this.uuid}}">
+            <div class="vb-wizard-card-top">
+              <img src="{{this.img}}" alt="{{this.name}}" />
+              <strong>{{add @index 1}}. {{this.name}}</strong>
+            </div>
+            {{#if this.system.description}}
+              <div class="vb-wizard-card-desc">{{{this.system.description}}}</div>
+            {{/if}}
+            {{#if this.system.effetPositif}}
+              <div class="vb-don-positif">
+                <strong>{{localize "VILEBORN.Items.Don.EffetPositif"}} :</strong> {{{this.system.effetPositif}}}
+              </div>
+            {{/if}}
+            {{#if this.system.effetNegatif}}
+              <div class="vb-don-negatif">
+                <strong>{{localize "VILEBORN.Items.Don.EffetNegatif"}} :</strong> {{{this.system.effetNegatif}}}
+              </div>
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="notes">Aucun Don lié à ce Sombre Héritage.</p>
+    {{/if}}
+  </fieldset>
+
+  {{!-- 4. Choix des Traits suggérés (Personnalité & Formation) --}}
+  <fieldset class="vb-wizard-section">
+    <legend>
+      <i class="fa-solid fa-feather-pointed"></i>
+      Traits de départ
+    </legend>
+
+    <div class="form-group">
+      <label for="vb-heritage-trait-perso">{{localize "VILEBORN.Wizard.SelectTraitsPersonnalite"}}</label>
+      <div class="form-fields">
+        <input
+          id="vb-heritage-trait-perso"
+          type="text"
+          name="traitPersonnalite"
+          list="vb-heritage-perso-list"
+          value="{{lookup suggestionsPersonnalite 0}}"
+          placeholder="Choisir ou saisir un trait de Personnalité..."
+        />
+        <datalist id="vb-heritage-perso-list">
+          {{#each suggestionsPersonnalite}}
+            <option value="{{this}}"></option>
+          {{/each}}
+        </datalist>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="vb-heritage-trait-form">{{localize "VILEBORN.Wizard.SelectTraitsFormation"}}</label>
+      <div class="form-fields">
+        <input
+          id="vb-heritage-trait-form"
+          type="text"
+          name="traitFormation"
+          list="vb-heritage-form-list"
+          value="{{lookup suggestionsFormation 0}}"
+          placeholder="Choisir ou saisir un trait de Formation..."
+        />
+        <datalist id="vb-heritage-form-list">
+          {{#each suggestionsFormation}}
+            <option value="{{this}}"></option>
+          {{/each}}
+        </datalist>
+      </div>
+    </div>
+  </fieldset>
+</form>

@@ -1,0 +1,207 @@
+<section class="tab vb-tab-principal {{tab.cssClass}}" data-group="primary" data-tab="paria">
+  <!-- 1. APPROCHES (inchangé) -->
+  <section class="vb-approches-bar" aria-label="{{localize 'VILEBORN.Approches.Label'}}">
+    {{#each approches as |app|}}
+      <button
+        type="button"
+        class="vb-approche-btn {{#if app.hasMalus}}has-malus{{/if}}"
+        data-action="rollApproche"
+        data-approche="{{app.key}}"
+      >
+        <span class="vb-approche-name">{{app.label}}</span>
+        <span class="vb-approche-die">d{{app.faces}}</span>
+        {{#if app.mod}}
+          <span class="vb-approche-mod">{{app.mod}}</span>
+        {{/if}}
+      </button>
+    {{/each}}
+  </section>
+
+  <!-- 2. PERSONNALITÉ (GAUCHE) — PORTRAIT (CENTRE) — FORMATION (DROITE) -->
+  <section class="vb-row vb-row-traits-portrait">
+    <div class="vb-col vb-col-personnalite">
+      <h3 class="section-title">{{localize "VILEBORN.Paria.Traits.Personnalite"}}</h3>
+      <ul class="vb-traits-arc vb-traits-left">
+        {{#each slotsPersonnalite as |slot|}}
+          <li class="vb-trait-slot {{#if slot.bloque}}is-blocked{{/if}}">
+            <span
+              class="vb-pip trait-pip {{#if slot.bloque}}checked{{/if}}"
+              data-action="toggleCase"
+              data-path="system.traits.personnalite.{{slot.index}}.bloque"
+              data-bool="true"
+              title="{{localize 'VILEBORN.Items.Trait.Bloque'}}"
+            ></span>
+            <input
+              type="text"
+              name="system.traits.personnalite.{{slot.index}}.label"
+              value="{{slot.label}}"
+              placeholder="{{localize 'VILEBORN.Paria.Traits.Ajouter'}}"
+              {{disabled (not ../editable)}}
+            />
+          </li>
+        {{/each}}
+      </ul>
+    </div>
+
+    <div class="vb-col vb-col-portrait">
+      <div class="vb-portrait-frame">
+        <img
+          src="{{actor.img}}"
+          alt="{{actor.name}}"
+          data-edit="img"
+          title="{{actor.name}}"
+          data-action="editImage"
+        />
+      </div>
+    </div>
+
+    <div class="vb-col vb-col-formation">
+      <h3 class="section-title">{{localize "VILEBORN.Paria.Traits.Formation"}}</h3>
+      <ul class="vb-traits-arc vb-traits-right">
+        {{#each slotsFormation as |slot|}}
+          <li class="vb-trait-slot {{#if slot.bloque}}is-blocked{{/if}}">
+            <span
+              class="vb-pip trait-pip {{#if slot.bloque}}checked{{/if}}"
+              data-action="toggleCase"
+              data-path="system.traits.formation.{{slot.index}}.bloque"
+              data-bool="true"
+              title="{{localize 'VILEBORN.Items.Trait.Bloque'}}"
+            ></span>
+            <input
+              type="text"
+              name="system.traits.formation.{{slot.index}}.label"
+              value="{{slot.label}}"
+              placeholder="{{localize 'VILEBORN.Paria.Traits.Ajouter'}}"
+              {{disabled (not ../editable)}}
+            />
+          </li>
+        {{/each}}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. BLESSURES & JAUGE DE SOMBRE HÉRITAGE -->
+  <section class="vb-row vb-row-gauges">
+    <div class="vb-panel vb-panel-blessures">
+      <h3>{{localize "VILEBORN.Paria.Blessures"}}</h3>
+      <div class="vb-pips-row">
+        {{#each blessuresSlots as |slot|}}
+          <button
+            type="button"
+            class="vb-pip blood wound {{#if slot.checked}}checked{{/if}}"
+            data-action="toggleCase"
+            data-path="system.blessures.value"
+            data-index="{{slot.index}}"
+            aria-label="{{localize 'VILEBORN.Paria.Blessures'}} {{slot.index}}"
+          ></button>
+        {{/each}}
+        <span class="vb-hors-jeu-sep" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="vb-pip blood hors-jeu {{#if system.blessures.horsJeu}}checked{{/if}}"
+          data-action="toggleCase"
+          data-path="system.blessures.horsJeu"
+          data-bool="true"
+          title="{{localize 'VILEBORN.Etats.horsJeu'}}"
+          aria-label="{{localize 'VILEBORN.Etats.horsJeu'}}"
+        >
+          <i class="fa-solid fa-skull vb-hors-jeu-skull" aria-hidden="true"></i>
+        </button>
+        
+      </div>
+    </div>
+
+    <div class="vb-heritage-box">
+        <h3>{{localize "VILEBORN.Paria.JaugeHeritage"}}</h3>
+        <div class="vb-pips-row" style="margin-bottom: 8px;">
+          {{#each heritageSlots as |slot|}}
+            <span class="vb-pip dusk {{#if slot.checked}}checked{{/if}}"
+                  data-action="toggleCase"
+                  data-path="system.heritage.value"
+                  data-index="{{slot.index}}">
+              {{slot.index}}
+            </span>
+          {{/each}}
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 2em; flex-wrap: wrap;">
+          <button type="button" class="vb-approche-btn" data-action="rollPulsionResist">
+            <span class="vb-approche-name">
+              <i class="fa-solid fa-dice-d12"></i> {{localize "VILEBORN.Paria.Pulsion"}} ({{difficultePulsion}}+)
+            </span>
+          </button>
+          <button type="button" class="vb-approche-btn" data-action="cederPulsion">
+            <span class="vb-approche-name" style="color: var(--vb-accent-dusk);">
+              <i class="fa-solid fa-moon"></i> {{localize "VILEBORN.Paria.CederPulsion"}}
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MOBILES (ASPIRATION & DEVOIR) -->
+  <section class="vb-row vb-row-mobiles">
+    <div class="vb-panel vb-panel-mobiles">
+      <h3 class="section-title">{{localize "VILEBORN.Paria.Mobiles.Label"}}</h3>
+      <div class="vb-mobiles-list">
+        <div class="vb-mobile-row">
+          <button
+            type="button"
+            class="vb-pip mobile {{#if system.mobiles.aspiration.coche}}checked{{/if}}"
+            data-action="toggleCase"
+            data-path="system.mobiles.aspiration.coche"
+            data-bool="true"
+          ></button>
+          <span class="vb-mobile-label">{{localize "VILEBORN.Paria.Mobiles.Aspiration"}}</span>
+          <input
+            type="text"
+            name="system.mobiles.aspiration.texte"
+            value="{{system.mobiles.aspiration.texte}}"
+            {{disabled (not editable)}}
+          />
+        </div>
+
+        <div class="vb-mobile-row">
+          <button
+            type="button"
+            class="vb-pip mobile {{#if system.mobiles.devoir.coche}}checked{{/if}}"
+            data-action="toggleCase"
+            data-path="system.mobiles.devoir.coche"
+            data-bool="true"
+          ></button>
+          <span class="vb-mobile-label">{{localize "VILEBORN.Paria.Mobiles.Devoir"}}</span>
+          <input
+            type="text"
+            name="system.mobiles.devoir.texte"
+            value="{{system.mobiles.devoir.texte}}"
+            {{disabled (not editable)}}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ÉTATS (entre Blessures/Sombre Héritage et Mobiles) -->
+  <section class="vb-row vb-row-etats">
+    <div class="vb-panel vb-panel-etats">
+      <h3 class="section-title">{{localize "VILEBORN.Etats.Label"}}</h3>
+      <div class="vb-etats-grid">
+        {{#each etatsList as |etat|}}
+          <label class="vb-etat-item {{#if etat.active}}is-active{{/if}}" title="{{etat.hint}}">
+            <button
+              type="button"
+              class="vb-pip {{#if etat.active}}checked{{/if}}"
+              data-action="toggleEtat"
+              data-etat="{{etat.key}}"
+              aria-label="{{etat.label}}"
+            ></button>
+            <span class="vb-etat-label">{{etat.label}}</span>
+          </label>
+        {{/each}}
+      </div>
+    </div>
+  </section>
+
+  
+</section>

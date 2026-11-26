@@ -1,0 +1,1252 @@
+/* ==========================================================================
+   VILEBORN — CHARTE GRAPHIQUE & STYLES FOUNDRY VTT V14 (ApplicationV2)
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@600;700;800&display=swap");
+
+:root {
+  /* --- 1. PALETTE DE COULEURS --- */
+  --vb-bg-parchment:      #F5F6F8;
+  --vb-bg-parchment-alt:  #E9EDF1;
+  --vb-bg-night:          #152330;
+  --vb-bg-night-elevated: #1E3142;
+  --vb-bg-mist:           #CBD3DB;
+
+  --vb-text-ink:          #1A1D20;
+  --vb-text-muted:        #525D68;
+  --vb-text-light:        #F2F4F7;
+
+  /* Nuances nocturnes translucides pour les champs de saisie */
+  --vb-input-night-bg:         rgba(21, 35, 48, 0.72);
+  --vb-input-night-bg-hover:   rgba(30, 49, 66, 0.84);
+  --vb-input-night-bg-focus:   rgba(16, 28, 39, 0.92);
+  --vb-input-night-border:     rgba(181, 158, 109, 0.36);
+  --vb-input-night-focus-ring: rgba(181, 158, 109, 0.28);
+
+  /* Accents thématiques */
+  --vb-accent-blood:      #9E1418;
+  --vb-accent-blood-dark: #63090C;
+  --vb-accent-blood-tint: rgba(158, 20, 24, 0.12);
+
+  --vb-accent-dusk:       #5E497A;
+  --vb-accent-dusk-dark:  #3B2C50;
+  --vb-accent-starlight:  #B59E6D;
+
+  /* États sémantiques */
+  --vb-state-success:     #2B5B4C;
+  --vb-state-warning:     #B0651D;
+  --vb-state-danger:      #9E1418;
+
+  /* --- 2. TYPOGRAPHIE --- */
+  --vb-font-display:      "Cinzel", Georgia, serif;
+  --vb-font-ui:           "Montserrat", sans-serif;
+  --vb-font-body:         "Crimson Pro", Georgia, serif;
+
+  /* --- 3. BORDURES & OMBRES --- */
+  --vb-border-thin:       1px solid #B8C2CC;
+  --vb-border-gold:       1.5px solid var(--vb-accent-starlight);
+  --vb-shadow-card:       0 2px 6px rgba(21, 35, 48, 0.12);
+}
+
+/* ==========================================================================
+   CONTENEUR FENÊTRE APPLICATION V2 (.window-content)
+   ========================================================================== */
+
+.application.vileborn.sheet {
+  font-family: var(--vb-font-body);
+  color: var(--vb-text-ink);
+  border: 1px solid var(--vb-bg-night);
+  box-shadow: 0 10px 28px rgba(10, 16, 24, 0.5);
+}
+
+.application.vileborn.sheet .window-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  color: var(--vb-text-ink);
+  background-color: var(--vb-bg-parchment);
+  background-image:
+    url("../assets/ui/Vileborn_UI_Fond-Portrait.svg"),
+    url("../assets/ui/Vileborn_UI_Fond-Fiche-Paria.svg");
+  background-position: center 42%, center center;
+  background-size: cover, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Variante cramoisie pour les fiches de Défis / Nuisibles (3 coins rouges / 1 bleu) */
+.application.vileborn.sheet.defi .window-content {
+  background-image:
+    url("../assets/ui/Vileborn_UI_Fond-Portrait.svg"),
+    url("../assets/ui/Vileborn_UI_Fond-Fiche-Defi.svg");
+}
+
+/* Gestion native des onglets ApplicationV2 */
+.application.vileborn.sheet .tab:not(.active) {
+  display: none !important;
+}
+
+.application.vileborn.sheet .tab.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 18px 16px;
+}
+
+/* ==========================================================================
+   CHAMPS DE SAISIE NOCTURNES TRANSLUCIDES (PERSONNALITÉ, FORMATION, MOBILES...)
+   ========================================================================== */
+
+.application.vileborn.sheet input[type="text"],
+.application.vileborn.sheet input[type="number"],
+.application.vileborn.sheet select,
+.application.vileborn.sheet textarea {
+  background-color: var(--vb-input-night-bg);
+  color: var(--vb-text-light);
+  border: 1px solid var(--vb-input-night-border);
+  border-radius: 4px;
+  font-family: var(--vb-font-body);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  padding: 4px 8px;
+  height: auto;
+  backdrop-filter: blur(3px);
+  box-shadow:
+    inset 0 1px 2px rgba(5, 10, 15, 0.45),
+    0 1px 3px rgba(10, 16, 24, 0.14);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+.application.vileborn.sheet input[type="text"]::placeholder,
+.application.vileborn.sheet textarea::placeholder {
+  color: var(--vb-text-placeholder);
+  font-style: italic;
+}
+
+.application.vileborn.sheet input[type="text"]:hover,
+.application.vileborn.sheet input[type="number"]:hover,
+.application.vileborn.sheet select:hover,
+.application.vileborn.sheet textarea:hover {
+  background-color: var(--vb-input-night-bg-hover);
+  border-color: rgba(181, 158, 109, 0.58);
+}
+
+.application.vileborn.sheet input[type="text"]:focus,
+.application.vileborn.sheet input[type="number"]:focus,
+.application.vileborn.sheet select:focus,
+.application.vileborn.sheet textarea:focus {
+  outline: none;
+  background-color: var(--vb-input-night-bg-focus);
+  color: #FFFFFF;
+  border-color: var(--vb-accent-starlight);
+  box-shadow: 0 0 0 2px var(--vb-input-night-focus-ring);
+}
+
+.application.vileborn.sheet select option {
+  background-color: var(--vb-bg-night);
+  color: var(--vb-text-light);
+}
+
+/* Traits de Personnalité & Formation : lisibilité accrue autour du portrait et du lavis */
+.vileborn .vb-trait-slot input[type="text"] {
+  background-color: rgba(21, 35, 48, 0.76);
+  color: var(--vb-text-light);
+  border-color: rgba(181, 158, 109, 0.34);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.vileborn .vb-trait-slot input[type="text"]:focus {
+  background-color: rgba(15, 26, 36, 0.94);
+  border-color: var(--vb-accent-starlight);
+}
+
+/* Trait bloqué : nuance crépusculaire/sang subtile */
+.vileborn .vb-trait-slot.is-blocked input[type="text"] {
+  background-color: rgba(59, 44, 80, 0.76);
+  border-color: rgba(181, 158, 109, 0.55);
+  color: #E7E2F0;
+  text-decoration: line-through;
+  text-decoration-color: rgba(242, 244, 247, 0.45);
+}
+
+/* Mobiles : champ texte nocturne translucide aligné à la ligne */
+.vileborn .vb-mobile-row input[type="text"] {
+  background-color: rgba(21, 35, 48, 0.74);
+  color: var(--vb-text-light);
+  border-color: rgba(181, 158, 109, 0.35);
+}
+
+/* Exceptions pour l'en-tête bleu nuit qui reste sans cadre de champ */
+.vileborn .vb-sheet-header input[name="name"],
+.vileborn .vb-sheet-header input[name="system.devise"] {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.vileborn .vb-sheet-header input[name="name"] {
+  color: var(--vb-accent-starlight) !important;
+  border-bottom: 1px solid rgba(181, 158, 109, 0.35) !important;
+}
+
+.vileborn .vb-sheet-header input[name="system.devise"] {
+  color: var(--vb-text-light) !important;
+}
+
+/* ==========================================================================
+   EN-TÊTE NOCTURNE (Bleu Nuit de l'Ordre du Crépuscule)
+   ========================================================================== */
+
+.vileborn .vb-sheet-header,
+.vileborn .sheet-header {
+  background-color: var(--vb-bg-night);
+  color: var(--vb-text-light);
+  padding: 12px 18px;
+  border-bottom: 2px solid var(--vb-accent-starlight);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 0 0 auto;
+}
+
+.vileborn .vb-sheet-header .vb-identity {
+  flex: 1;
+  text-align: center;
+}
+
+.vileborn .vb-sheet-header input[name="name"],
+.vileborn .sheet-header input[name="name"] {
+  font-family: var(--vb-font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--vb-accent-starlight);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(181, 158, 109, 0.35);
+  text-align: center;
+  width: 100%;
+  height: auto;
+  padding: 2px 4px;
+}
+
+.vileborn .vb-sheet-header input[name="system.devise"] {
+  font-family: var(--vb-font-body);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--vb-text-light);
+  background: transparent;
+  border: none;
+  text-align: center;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.vileborn .vb-sheet-header .vb-origin-badge {
+  font-family: var(--vb-font-display);
+  font-size: 1.1rem;
+  color: var(--vb-accent-starlight);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   BARRE D'ONGLETS BISEAUTÉS & COURONNE ACTIVE (100 % CSS)
+   ========================================================================== */
+
+.vileborn nav.vb-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 15px 15px;
+  flex: 0 0 auto;
+}
+
+.vileborn nav.vb-tabs .vb-tab-wrapper {
+  position: relative;
+  padding: 1.5px;
+  background: rgba(181, 158, 109, 0.45);
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+  transition: background 0.2s ease;
+}
+
+.vileborn nav.vb-tabs .vb-tab-wrapper:hover,
+.vileborn nav.vb-tabs .vb-tab-wrapper:has(.active) {
+  background: var(--vb-accent-starlight);
+}
+
+.vileborn nav.vb-tabs a[data-action="tab"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px;
+  background-color: var(--vb-bg-night);
+  color: rgba(242, 244, 247, 0.78);
+  font-family: var(--vb-font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: polygon(9px 0%, calc(100% - 9px) 0%, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0% 50%);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.vileborn nav.vb-tabs a[data-action="tab"]:hover,
+.vileborn nav.vb-tabs a[data-action="tab"].active {
+  background-color: var(--vb-bg-night-elevated);
+  color: var(--vb-text-light);
+}
+
+.vileborn nav.vb-tabs .vb-tab-wrapper:has(.active)::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 12px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath fill='%23B59E6D' d='M2 12L0 3l6 4 6-7 6 7 6-4-2 9H2zm1 2h18v-1.5H3V14z'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   BARRE DES 6 APPROCHES & BADGES DE DÉS INTERACTIFS
+   ========================================================================== */
+
+.vileborn .vb-approches-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.vileborn .vb-approche-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: rgba(245, 246, 248, 0.88);
+  border: 1px solid var(--vb-bg-night);
+  border-radius: 6px;
+  box-shadow: var(--vb-shadow-card);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.vileborn .vb-approche-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--vb-accent-starlight);
+  background: #FFFFFF;
+}
+
+.vileborn .vb-approche-die {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--vb-bg-night);
+  color: var(--vb-accent-starlight);
+  font-family: var(--vb-font-ui);
+  font-size: 0.72rem;
+  font-weight: 800;
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+}
+
+.vileborn .vb-approche-name {
+  font-family: var(--vb-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--vb-bg-night);
+}
+
+/* ==========================================================================
+   GRILLE PRINCIPALE DE LA FICHE DE PARIA (3 COLONNES)
+   ========================================================================== */
+
+.vileborn .vb-paria-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 0.9fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.vileborn .vb-section-title,
+.vileborn .section-title {
+  font-family: var(--vb-font-ui);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--vb-bg-night);
+  border-bottom: 1px solid var(--vb-bg-mist);
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.vileborn .vb-section-title.danger,
+.vileborn .section-title.danger {
+  color: var(--vb-accent-blood);
+  border-bottom-color: var(--vb-accent-blood);
+}
+
+/* Disposition aérée de l'onglet principal Paria (préserve les tokens & .vb-pip existants) */
+.vb-tab-principal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px 16px 24px;
+}
+
+.vb-tab-principal .vb-row {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.vb-tab-principal .vb-row-traits-portrait {
+  grid-template-columns: 4fr 4fr 4fr;
+  align-items: center;
+}
+
+.vb-tab-principal .vb-col-portrait {
+  display: flex;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.vb-tab-principal .vb-row-gauges {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.vb-tab-principal .vb-row-etats {
+  grid-template-columns: 1fr;
+}
+
+.vb-tab-principal .vb-etats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 14px;
+  padding-top: 4px;
+}
+
+.vb-tab-principal .vb-etat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.vb-tab-principal .vb-row-mobiles {
+  grid-template-columns: 1fr;
+}
+
+.vb-tab-principal .vb-mobiles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.vb-tab-principal .vb-mobile-row {
+  display: grid;
+  grid-template-columns: auto minmax(110px, auto) 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Colonne centrale : Portrait + Double arc Personnalité / Formation */
+.vileborn .vb-center-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.vileborn .vb-portrait-ring {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.vileborn .vb-portrait-img {
+  width: 148px;
+  height: 176px;
+  object-fit: cover;
+  border-radius: 50% / 44%;
+  border: 2px solid var(--vb-bg-night);
+  box-shadow: 0 4px 14px rgba(21, 35, 48, 0.25);
+  cursor: pointer;
+}
+
+.vileborn .vb-trait-arc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vileborn .vb-trait-slot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.vileborn .vb-trait-arc.left .vb-trait-slot {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.vileborn .vb-panel-blessures {
+  width: 100%;
+  height: 100%;
+  background: rgba(245, 246, 248, 0.9);
+  border: 1.5px solid var(--vb-accent-blood-dark);
+  border-radius: 6px;
+  padding: 8px 12px;
+  text-align: center;
+  box-shadow: var(--vb-shadow-card);
+}
+.vileborn .vb-panel-blessures h3 {
+  font-family: var(--vb-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--vb-accent-blood-dark);
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+/* Encart Sombre Héritage & Pulsion */
+.vileborn .vb-heritage-box {
+  width: 100%;
+  background: rgba(245, 246, 248, 0.9);
+  border: 1.5px solid var(--vb-bg-night);
+  border-radius: 6px;
+  padding: 8px 12px;
+  text-align: center;
+  box-shadow: var(--vb-shadow-card);
+}
+
+.vileborn .vb-heritage-box h3 {
+  font-family: var(--vb-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--vb-bg-night);
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   CASES À COCHER CIRCULAIRES (Blessures, Héritage, Progression, Défis)
+   ========================================================================== */
+
+.vileborn .vb-pips-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2em;
+}
+
+.vileborn .vb-pip {
+  width: 24px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid var(--vb-bg-night);
+  background-color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--vb-font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--vb-text-ink);
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vileborn .vb-pip:hover {
+  transform: scale(1.1);
+}
+
+.vileborn .vb-pip.checked {
+  background-color: var(--vb-bg-night);
+  color: var(--vb-text-light);
+}
+
+/* Blessures & Déclencheurs de Défis (Rouge Sang) */
+.vileborn .vb-pip.blood,
+.vileborn .vb-pip.trigger {
+  border-color: var(--vb-accent-blood);
+  width: 3em;
+  height: 3em;
+  margin-top: 0.5rem;
+}
+
+.vileborn .vb-pip.blood.checked,
+.vileborn .vb-pip.trigger.checked {
+  background-color: var(--vb-accent-blood);
+  color: var(--vb-text-light);
+  box-shadow: 0 0 6px rgba(158, 20, 24, 0.55);
+}
+
+/* Sombre Héritage (Violet Crépusculaire) */
+.vileborn .vb-pip.dusk {
+  border-color: var(--vb-accent-dusk);
+}
+
+.vileborn .vb-pip.dusk.checked {
+  background-color: var(--vb-accent-dusk);
+  box-shadow: 0 0 6px rgba(94, 73, 122, 0.55);
+}
+
+.vileborn .vb-pip.blood.hors-jeu .vb-hors-jeu-skull {
+  color: var(--vb-accent-blood-dark);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.vileborn .vb-pip.blood.hors-jeu.checked .vb-hors-jeu-skull {
+  color: #0D0F12;
+}
+
+/* ==========================================================================
+   ONGLET PROGRESSION EN 3 COLONNES (ACTE 1 / ACTE 2 / ACTE 3)
+   ========================================================================== */
+
+.application.vileborn.sheet .vb-tab-progression.active {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 18px 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.application.vileborn.sheet .vb-tab-progression .vb-actes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+}
+
+.application.vileborn.sheet .vb-tab-progression .vb-acte-card {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(21, 35, 48, 0.2);
+  background: rgba(255, 255, 255, 0.55);
+  min-width: 0;
+}
+
+.application.vileborn.sheet .vb-tab-progression .vb-acte-title {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(21, 35, 48, 0.18);
+  font-family: var(--vb-font-ui, sans-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vb-bg-night, #152330);
+}
+
+.application.vileborn.sheet .vb-tab-progression .vb-acte-cases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.application.vileborn.sheet .vb-tab-progression .vb-acte-case-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.application.vileborn.sheet .vb-tab-progression .vb-acte-case-label {
+  font-size: 0.92rem;
+  color: var(--vb-text-ink, #1A1D20);
+}
+
+/* Repli sur 1 colonne uniquement si la fenêtre est très étroite */
+@media (max-width: 640px) {
+  .application.vileborn.sheet .vb-tab-progression .vb-actes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   VISIBILITÉ & ALIGNEMENT DE LA ZONE D'ÉCRITURE PROSEMIRROR (RESSOURCES)
+   ========================================================================== */
+
+.application.vileborn.sheet .vb-ressources-editor-box prose-mirror.editor,
+.application.vileborn.sheet .vb-ressources-editor-box .editor,
+.application.vileborn.sheet .vb-notes-editor-box prose-mirror.editor,
+.application.vileborn.sheet .vb-notes-editor-box .editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 240px;
+  position: relative;
+}
+
+.application.vileborn.sheet .vb-ressources-editor-box .editor-menu,
+.application.vileborn.sheet .vb-notes-editor-box .editor-menu {
+  flex: 0 0 auto;
+  z-index: 2;
+}
+
+.application.vileborn.sheet .vb-ressources-editor-box .editor-container,
+.application.vileborn.sheet .vb-ressources-editor-box .editor-content,
+.application.vileborn.sheet .vb-ressources-editor-box .ProseMirror,
+.application.vileborn.sheet .vb-notes-editor-box .editor-container,
+.application.vileborn.sheet .vb-notes-editor-box .editor-content,
+.application.vileborn.sheet .vb-notes-editor-box .ProseMirror {
+  flex: 1 1 auto;
+  min-height: 180px;
+  color: #1A1D20;
+  background: transparent;
+  overflow-y: auto;
+  cursor: text;
+}
+
+/* ==========================================================================
+   CARTES DE CHAT (.vileborn-chat-card & roll-card.hbs)
+   ========================================================================== */
+
+.vileborn-chat-card {
+  background-color: var(--vb-bg-parchment);
+  color: var(--vb-text-ink);
+  border: 1px solid var(--vb-bg-night);
+  border-radius: 5px;
+  overflow: hidden;
+  font-family: var(--vb-font-body);
+  box-shadow: var(--vb-shadow-card);
+  margin: 4px 0;
+}
+
+.vileborn-chat-card .vb-card-header,
+.vileborn-chat-card .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--vb-bg-night);
+  color: var(--vb-accent-starlight);
+  padding: 7px 10px;
+  border-bottom: 1.5px solid var(--vb-accent-starlight);
+}
+
+.vileborn-chat-card .vb-card-title,
+.vileborn-chat-card .card-header h3,
+.vileborn-chat-card .card-header h4 {
+  font-family: var(--vb-font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--vb-accent-starlight);
+  border: none;
+}
+
+.vileborn-chat-card .vb-difficulty-badge {
+  font-family: var(--vb-font-ui);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--vb-bg-night-elevated);
+  color: var(--vb-text-light);
+  border: 1px solid var(--vb-accent-starlight);
+  border-radius: 3px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.vileborn-chat-card .vb-card-actor {
+  font-family: var(--vb-font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vb-text-muted);
+  background: var(--vb-bg-parchment-alt);
+  padding: 3px 10px;
+  border-bottom: 1px solid var(--vb-bg-mist);
+}
+
+.vileborn-chat-card .card-content,
+.vileborn-chat-card .narrative {
+  padding: 8px 10px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+/* Alertes de carte (Blessures, Héritage, Hors Jeu) */
+.vileborn-chat-card .vb-card-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 15px 10px;
+}
+
+.vileborn-chat-card .vb-card-alert {
+  font-family: var(--vb-font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 3px;
+  border-left: 3px solid var(--vb-bg-night);
+  background: var(--vb-bg-parchment-alt);
+}
+
+.vileborn-chat-card .vb-card-alert--danger,
+.vileborn-chat-card .vb-card-alert--blood {
+  border-left-color: var(--vb-accent-blood);
+  background: var(--vb-accent-blood-tint);
+  color: var(--vb-accent-blood-dark);
+}
+
+.vileborn-chat-card .vb-card-alert--warning {
+  border-left-color: var(--vb-state-warning);
+  background: rgba(176, 101, 29, 0.12);
+  color: #6B3B0E;
+}
+
+.vileborn-chat-card .vb-card-alert--obscurity,
+.vileborn-chat-card .vb-card-alert--dusk {
+  border-left-color: var(--vb-accent-dusk);
+  background: rgba(94, 73, 122, 0.14);
+  color: var(--vb-accent-dusk-dark);
+}
+
+/* Réserve de dés lancés (.vb-dice-pool & .vb-die-chip) */
+.vileborn-chat-card .vb-dice-pool,
+.vileborn-chat-card .vb-dice-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.vileborn-chat-card .vb-die-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  border: 1px solid #B8C2CC;
+  background: #FFFFFF;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(21, 35, 48, 0.08);
+}
+
+.vileborn-chat-card .vb-die-source {
+  font-family: var(--vb-font-ui);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--vb-text-muted);
+  max-width: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vileborn-chat-card .vb-die-value,
+.vileborn-chat-card .vb-die-result {
+  font-family: var(--vb-font-ui);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--vb-text-ink);
+}
+
+.vileborn-chat-card .vb-die-tag {
+  font-family: var(--vb-font-ui);
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+.vileborn-chat-card .vb-die-chip.is-success,
+.vileborn-chat-card .vb-die-result.success {
+  background: var(--vb-state-success);
+  border-color: var(--vb-state-success);
+  color: #FFFFFF;
+}
+
+.vileborn-chat-card .vb-die-chip.is-success .vb-die-source,
+.vileborn-chat-card .vb-die-chip.is-success .vb-die-value {
+  color: #FFFFFF;
+}
+
+.vileborn-chat-card .vb-die-chip.is-complication,
+.vileborn-chat-card .vb-die-result.complication {
+  background: var(--vb-accent-blood);
+  border-color: var(--vb-accent-blood-dark);
+  color: #FFFFFF;
+}
+
+.vileborn-chat-card .vb-die-chip.is-complication .vb-die-source,
+.vileborn-chat-card .vb-die-chip.is-complication .vb-die-value {
+  color: #FFFFFF;
+}
+
+.vileborn-chat-card .vb-die-chip.is-rerolled {
+  outline: 1.5px dashed var(--vb-accent-starlight);
+  outline-offset: -3px;
+}
+
+.vileborn-chat-card .vb-die-chip.is-obscurity,
+.vileborn-chat-card .vb-die-result.obscurity {
+  background: var(--vb-accent-dusk);
+  border-color: var(--vb-accent-dusk-dark);
+  color: var(--vb-text-light);
+}
+
+.vileborn-chat-card .vb-die-chip.is-obscurity .vb-die-source,
+.vileborn-chat-card .vb-die-chip.is-obscurity .vb-die-value,
+.vileborn-chat-card .vb-die-chip.is-obscurity .vb-die-tag {
+  color: var(--vb-text-light);
+}
+
+.vileborn-chat-card .vb-die-chip.is-obscurity-complication {
+  box-shadow: 0 0 0 2px var(--vb-accent-blood);
+}
+
+/* Synthèse du jet */
+.vileborn-chat-card .vb-card-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 5px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  background: var(--vb-bg-parchment-alt);
+  border-top: 1px solid var(--vb-bg-mist);
+  font-family: var(--vb-font-ui);
+  font-size: 0.74rem;
+}
+
+.vileborn-chat-card .vb-card-obscurity {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 10px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  background: rgba(94, 73, 122, 0.14);
+  border-top: 1px solid var(--vb-bg-mist);
+  font-family: var(--vb-font-ui);
+  font-size: 0.74rem;
+}
+
+.vileborn-chat-card .vb-summary-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vileborn-chat-card .vb-summary-success strong {
+  color: var(--vb-text-light);
+  background-color: var(--vb-state-success);
+  padding: 10px;
+  margin-left: 10px;
+}
+
+.vileborn-chat-card .vb-summary-complication strong {
+  color: var(--vb-text-light);
+  background-color: var(--vb-accent-blood);
+  padding: 10px;
+  margin-left: 10px;
+}
+
+.vileborn-chat-card .vb-summary-obscurity strong {
+  color: var(--vb-accent-dusk);
+}
+
+.vileborn-chat-card .vb-summary-obscurity .vb-summary-value {
+  color: var(--vb-text-light);
+  background-color: var(--vb-accent-dusk);
+  padding: 10px;
+  margin-left: 10px;
+}
+
+/* Bouton de relance Avantage */
+.vileborn-chat-card .vb-card-actions {
+  padding: 6px 10px 8px;
+  background: var(--vb-bg-parchment-alt);
+  border-top: 1px solid var(--vb-bg-mist);
+}
+
+.vileborn-chat-card .vb-reroll-btn {
+  width: 100%;
+  padding: 5px 10px;
+  background: var(--vb-bg-night);
+  color: var(--vb-accent-starlight);
+  border: 1px solid var(--vb-accent-starlight);
+  border-radius: 4px;
+  font-family: var(--vb-font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vileborn-chat-card .vb-reroll-btn:hover {
+  background: var(--vb-bg-night-elevated);
+  color: var(--vb-text-light);
+}
+
+/* Alerte rouge sang pour les Déclencheurs de Défis */
+.vileborn-chat-card.vb-trigger-card {
+  border-color: var(--vb-accent-blood);
+}
+
+.vileborn-chat-card.vb-trigger-card .card-header {
+  background-color: var(--vb-accent-blood-dark);
+  color: var(--vb-text-light);
+  border-bottom-color: var(--vb-accent-blood);
+}
+
+.vileborn-chat-card .vb-card-meta {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+/* ==========================================================================
+   BOÎTES DE DIALOGUE (.vb-dialog — Constitution de Réserve & Assistants)
+   ========================================================================== */
+
+.vb-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 4px;
+  font-family: var(--vb-font-body);
+  color: var(--vb-text-ink);
+}
+
+.vb-dialog .vb-dialog-section {
+  background: var(--vb-bg-parchment);
+  border: var(--vb-border-thin);
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+
+.vb-dialog .vb-dialog-title {
+  font-family: var(--vb-font-ui);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vb-bg-night);
+  margin: 0 0 6px;
+  border-bottom: 1px solid var(--vb-bg-mist);
+  padding-bottom: 3px;
+}
+
+.vb-dialog .vb-dialog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vb-dialog .vb-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vb-dialog .vb-field-group label {
+  font-family: var(--vb-font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--vb-text-muted);
+}
+
+.vb-dialog select,
+.vb-dialog input[type="number"],
+.vb-dialog input[type="text"] {
+  font-family: var(--vb-font-body);
+  font-size: 0.95rem;
+  background: #FFFFFF;
+  color: var(--vb-text-ink);
+  border: 1px solid #B8C2CC;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.vb-dialog .vb-check-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.vb-dialog .vb-check-row:hover {
+  background: var(--vb-bg-parchment-alt);
+}
+
+.vb-dialog .vb-check-row.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vb-dialog .vb-obscure-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: rgba(94, 73, 122, 0.12);
+  border: 1px solid var(--vb-accent-dusk);
+  border-radius: 4px;
+  color: var(--vb-accent-dusk-dark);
+  font-family: var(--vb-font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.vb-dialog .vb-state-warning {
+  padding: 5px 8px;
+  background: var(--vb-accent-blood-tint);
+  border-left: 3px solid var(--vb-accent-blood);
+  color: var(--vb-accent-blood-dark);
+  font-size: 0.88rem;
+}
+
+/* ==========================================================================
+   BOÎTE DE DIALOGUE D'INTÉGRATION (ORIGINE / SOMBRE HÉRITAGE) — SCROLLABLE
+   ========================================================================== */
+
+.application.dialog.vb-wizard-dialog-window {
+  max-height: 85vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.application.dialog.vb-wizard-dialog-window .window-content {
+  background-color: var(--vb-bg-parchment, #F5F6F8) !important;
+  color: var(--vb-text-ink, #1A1D20) !important;
+  font-family: var(--vb-font-body, "Crimson Pro", Georgia, serif) !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: calc(85vh - 44px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: block !important;
+  padding: 10px 14px !important;
+}
+
+.vb-wizard-dialog {
+  background-color: var(--vb-bg-parchment, #F5F6F8);
+  color: var(--vb-text-ink, #1A1D20);
+  font-family: var(--vb-font-body, "Crimson Pro", Georgia, serif);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.vb-wizard-dialog,
+.vb-wizard-dialog p,
+.vb-wizard-dialog span,
+.vb-wizard-dialog label,
+.vb-wizard-dialog div,
+.vb-wizard-dialog h1,
+.vb-wizard-dialog h2,
+.vb-wizard-dialog h3,
+.vb-wizard-dialog h4 {
+  color: var(--vb-text-ink, #1A1D20);
+}
+
+.vb-wizard-dialog h2,
+.vb-wizard-dialog h3 {
+  font-family: var(--vb-font-display, "Cinzel", Georgia, serif);
+  color: var(--vb-bg-night, #152330);
+}
+
+/* Cartes / encarts internes du dialogue sur fond clair contrasté */
+.vb-wizard-dialog .vb-wizard-section,
+.vb-wizard-dialog .vb-wizard-card,
+.vb-wizard-dialog fieldset {
+  background-color: rgba(255, 255, 255, 0.78);
+  color: var(--vb-text-ink, #1A1D20);
+  border: 1px solid #B8C2CC;
+  border-radius: 6px;
+}
+
+/* Champs de saisie et sélecteurs clairs et lisibles */
+.vb-wizard-dialog input[type="text"],
+.vb-wizard-dialog input[type="number"],
+.vb-wizard-dialog select,
+.vb-wizard-dialog textarea {
+  background-color: #FFFFFF !important;
+  color: var(--vb-text-ink, #1A1D20) !important;
+  border: 1px solid #B8C2CC !important;
+  border-radius: 4px;
+}
+
+/* Taille maîtrisée pour toutes les images / icônes de l'assistant */
+.vb-wizard-dialog img {
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--vb-bg-night, #152330);
+  flex-shrink: 0;
+}
+
+/* Limite la taille de l'en-tête et de l'illustration pour garder la boîte compacte */
+.vb-wizard-dialog .vb-wizard-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.vb-wizard-dialog .vb-wizard-icon,
+.vb-wizard-dialog .vb-wizard-card-top img {
+  width: 48px !important;
+  height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+/* Limite la hauteur de la liste des aptitudes / dons avec scroll interne */
+.vb-wizard-dialog .vb-wizard-cards {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

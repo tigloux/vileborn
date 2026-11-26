@@ -1,0 +1,25 @@
+<header class="vb-sheet-header">
+  <img src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" style="width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--vb-accent-starlight); object-fit: cover; cursor: pointer;" />
+
+  <div class="vb-identity">
+    <input type="text" name="name" value="{{actor.name}}" placeholder="Nom du Défi ou Nuisible" />
+    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 4px; font-size: 0.85rem;">
+      <select name="system.famille" style="background: var(--vb-bg-night-elevated); color: var(--vb-accent-starlight); border: 1px solid var(--vb-accent-starlight); border-radius: 3px; padding: 2px 6px; font-family: var(--vb-font-ui); font-size: 0.72rem; font-weight: 700;">
+        {{selectOptions famillesChoices selected=system.famille}}
+      </select>
+
+      <label style="display: inline-flex; align-items: center; gap: 5px; color: var(--vb-text-light); cursor: pointer; font-family: var(--vb-font-ui); font-size: 0.72rem;">
+        <input type="checkbox" name="system.estNuisible" {{checked system.estNuisible}} />
+        <span>{{localize "VILEBORN.Defi.EstNuisible"}}</span>
+      </label>
+    </div>
+  </div>
+
+  {{#if system.estNuisible}}
+    <button type="button" class="vb-approche-btn" data-action="rollObscuriteDefi" title="{{localize 'VILEBORN.Defi.TableObscurite'}}">
+      <span class="vb-approche-name" style="color: var(--vb-accent-dusk);">
+        <i class="fa-solid fa-dice-d12"></i> 1d12 Obscurité
+      </span>
+    </button>
+  {{/if}}
+</header>

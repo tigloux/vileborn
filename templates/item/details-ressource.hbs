@@ -1,0 +1,35 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="details">
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+      <div>
+        <label style="font-family: var(--vb-font-ui); font-size: 0.72rem; font-weight: 700; color: var(--vb-text-muted);">
+          {{localize "VILEBORN.Items.Ressource.Categorie"}}
+        </label>
+        <select name="system.categorie" style="width: 100%;">
+          {{selectOptions ressourceCategoriesChoices selected=system.categorie}}
+        </select>
+      </div>
+
+      <div>
+        <label style="font-family: var(--vb-font-ui); font-size: 0.72rem; font-weight: 700; color: var(--vb-text-muted);">
+          {{localize "VILEBORN.Items.Ressource.Quantite"}}
+        </label>
+        <input type="number" name="system.quantite" value="{{system.quantite}}" min="0" style="width: 100%;" />
+      </div>
+    </div>
+
+    <div>
+      <label style="font-family: var(--vb-font-ui); font-size: 0.72rem; font-weight: 700; color: var(--vb-text-muted);">
+        {{localize "VILEBORN.Items.Ressource.FamilleCible"}}
+      </label>
+      <select name="system.familleCible" style="width: 100%;">
+        {{selectOptions famillesChoices selected=system.familleCible}}
+      </select>
+    </div>
+
+    <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600;">
+      <input type="checkbox" name="system.consommee" {{checked system.consommee}} />
+      <span>{{localize "VILEBORN.Items.Ressource.Consommee"}}</span>
+    </label>
+  </div>
+</section>
